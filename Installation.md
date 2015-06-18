@@ -1,8 +1,11 @@
 [Home](Home)
 
+* [Manual Installation](#manual-installation)
+* [Installation via Dorsal](#installation-via-dorsal)
+
 [TerraFERMA](http://terraferma.github.io) has numerous dependencies so can be a little daunting to install.  Here we provide
-instructions for installing [manually](#Manual Installation) and via a modified version of the [Dorsal
-script](#Installation via Dorsal), originally designed for [FEniCS](http://fenicsproject.org).
+instructions for installing [manually](#manual-installation) and via a modified version of the [Dorsal
+script](#installation-via-dorsal), originally designed for [FEniCS](http://fenicsproject.org).
 
 Creating an executable using TerraFERMA is a two step process.  The instructions below detail the installation of a standalone
 library and supporting scripts and other files that, together with various dependencies, provide an interface for the user
@@ -14,8 +17,7 @@ to describe their model.  User input is then required before an executable is ge
 ## Ubuntu 14.04
 
 These instructions describe the installation of TerraFERMA on a clean [Ubuntu](http://www.ubuntu.com) 14.04LTS system however they are known to work
-on more recent versions as well.  Installation on a range of Ubuntu versions is also possible using [Dorsal](#Installation via
-Dorsal) however by default that method installs a lot of dependencies that may duplicate previously installed packages.  This
+on more recent versions as well.  Installation on a range of Ubuntu versions is also possible using [Dorsal](#installation-via-dorsal) however by default that method installs a lot of dependencies that may duplicate previously installed packages.  This
 guide is therefore intended to be customizable by more experienced users so that such duplication may be avoided.
 
 [Ubuntu](http://www.ubuntu.com) is our primary development platform and where we have most experience/resources for fixing problems.
@@ -42,7 +44,7 @@ In the course of installing these we also end up installing some of their depend
 * [ScaLAPACK](http://www.netlib.org/scalapack/)
 * [MUMPS](http://mumps.enseeiht.fr/)
 
-though foruntately this is made a lot easier by PETSc (see [below](#PETSc)).  
+though foruntately this is made a lot easier by PETSc (see [below](#petsc)).  
 
 In addition we have some lighter-weight dependencies on, for example, version control software, various python modules and compilers, amongst other things:
 
@@ -74,7 +76,7 @@ Luckily, in Ubuntu the installation of these is trival (assuming sudo permission
                          python-matplotlib \
                          swig2.0
 
-This leaves only the major dependencies of [PETSc](#PETSc), [FEniCS](#FEniCS) and [SPuD](#SPuD).
+This leaves only the major dependencies of [PETSc](#petsc), [FEniCS](#fenics) and [SPuD](#spud).
 
 #### PETSc
 
@@ -208,7 +210,7 @@ environment variables so that we can find PETSc and the other FEniCS components:
           -DUMFPACK_LIBRARY=${PETSC_DIR}/lib/libumfpack.a \
           -DDOLFIN_ENABLE_CGAL:BOOL=OFF \
           -DDOLFIN_ENABLE_TESTING:BOOL=ON \
-          -DCMAKE_INSTALL_PREFIX=<fenics installation path> \
+          -DCMAKE_INSTALL_PREFIX=<fenics installation path> \          # edit here
           ../.
 
 Once configured, DOLFIN can be built in the build directory:
