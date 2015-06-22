@@ -25,7 +25,7 @@ If you can`t find your preferred operating system in our list of [supported plat
 TerraFERMA a try we recommend installing an Ubuntu virtual machine as a first step (either manually or using Dorsal).  The following
 steps are what we typically follow on our development platforms.
 
-### Dependencies
+### Dependency Installation
 
 TerraFERMA has three major dependencies:
 
@@ -222,7 +222,7 @@ In addition we need to set some environment variables so that we can find PETSc 
     export PYTHONPATH=$FENICS_PREFIX/lib/python2.7/site-packages:$PYTHONPATH
 
 Rather than setting environment variables manually like above, we generally use environment modules to more easily manage these
-variables (see [below](#environment-modules)) but for simplicity stick to the manual method in this explanation.  Once the
+variables (see [below](#environment)) but for simplicity stick to the manual method in this explanation.  Once the
 environment is set by your preferred method, DOLFIN can be configured using:
 
     cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo \
@@ -295,7 +295,7 @@ in order for TerraFERMA to find the installation in the next step.  Additionally
     export LD_LIBRARY_PATH=$SPUD_PREFIX/lib:$LD_LIBRARY_PATH
     export PYTHONPATH=$SPUD_PREFIX/lib/python2.7/site-packages:$PYTHONPATH
 
-### TerraFERMA
+### TerraFERMA Installation
 
 Once all the dependencies are installed, we can finally begin building the library component of TerraFERMA.  First clone it into a
 suitable location:
@@ -340,7 +340,7 @@ along with a summary of the names of any failing tests.
 To find out more about this testing stage and to see the current status of our buildbots please see the [supported
 platforms](Supported Platforms) page.
 
-#### Environment variables
+#### Environment
 
 Setting all the environment variables above can be annoying, especially as many of them will need to be set every time TerraFERMA is
 run in a new shell.  To make this easier both DOLFIN and TerraFERMA produce configuration files that can be sourced (manually or
@@ -374,29 +374,90 @@ files:
 
 ```
 #%Module1.0#####################################################################
-##
-## modules modulefile
-##
 proc ModulesHelp { } {
-    global mpich_bin
-
-    puts stderr "\tPETSc maint 3.5 debug"
-    puts stderr ""
+        puts stderr "\tSets environment for PETSc maint (TerraFERMA installation)"
 }
 
-module-whatis   "PETSc maint 3.5 debug"
+module-whatis   "PETSc maint (TerraFERMA)"
 
-set     petsc_dir /usr/local/petsc/maint-3.5/debug
-set     petsc_lib $petsc_dir/lib
-set     petsc_bin $petsc_dir/bin
+set petsc_prefix <petsc installation path> # edit here to enter the installation prefix
 
-prepend-path    PATH            $petsc_bin
-prepend-path    LD_LIBRARY_PATH $petsc_lib
-prepend-path    PYTHONPATH      $petsc_lib/python2.7/site-packages
-setenv          PETSC_DIR       $petsc_dir
+prepend-path    PATH            $petsc_prefix/bin
+prepend-path    LD_LIBRARY_PATH $petsc_prefix/lib
+prepend-path    PYTHONPATH      $petsc_prefix/lib/python2.7/site-packages
+setenv          PETSC_DIR       $petsc_prefix
 ```
 
+* `fenics`:
 
+```
+#%Module1.0
+proc ModulesHelp { } {
+        puts stderr "\tSets environment for FEniCS tferma-master branch with PETSc maint (TerraFERMA installtion)"
+}
+module-whatis "FEniCS tferma-master (TerraFERMA)"
+
+set fenics_prefix <fenics installation path> # edit here to enter the installation prefix
+
+prepend-path LD_LIBRARY_PATH $fenics_prefix/lib
+prepend-path PATH            $fenics_prefix/bin
+prepend-path PKG_CONFIG_PATH $fenics_prefix/lib/pkgconfig
+prepend-path PYTHONPATH      $fenics_prefix/lib/python2.7/site-packages
+prepend-path MANPATH         $fenics_prefix/share/man
+
+module load petsc
+```
+
+* `terraferma`:
+
+```
+#%Module1.0
+proc ModulesHelp { } {
+        puts stderr "Sets environment for TerraFERMA"
+}
+module-whatis "TerraFERMA"
+
+set tf_prefix <terraferma installation path> # edit here to enter the installation prefix
+
+setenv       TF_CMAKE_PATH         $tf_prefix/share/terraferma/cpp
+prepend-path CMAKE_MODULE_PATH     $tf_prefix/share/buckettools/cmake/modules
+prepend-path PYTHONPATH            $tf_prefix/lib/python2.7/site-packages
+prepend-path DIAMOND_CONFIG_PATH   $tf_prefix/share/buckettools/diamond
+prepend-path PATH                  $tf_prefix/bin
+
+module load fenics
+#module load spud # uncomment if SPuD was installed from source
+```
+
+Note that a module file for TerraFERMA is also produced automatically during the installation process.  See the notes printed to
+screen after installation for details of its location.
+
+* `spud` (if SPuD was installed from source):
+
+```
+#%Module1.0
+proc ModulesHelp { } {
+        puts stderr "\tSets environment for SPuD (TerraFERMA installtion)"
+}
+module-whatis "SPuD (TerraFERMA)"
+
+set spud_prefix <spud installation path> # edit here to enter the installation prefix
+
+prepend-path LD_LIBRARY_PATH $spud_prefix/lib
+prepend-path PATH            $spud_prefix/bin
+prepend-path PYTHONPATH      $spud_prefix/lib/python2.7/site-packages
+setenv       SPUD_DIR        $spud_prefix
+```
+
+The above files should be editted (to set the correct installation prefixes and, optionally, to include spud if it was installed
+from source) and placed in a suitable location (modulefile installation path).  They can then be used to set the environment using:
+
+    module use <modulefile installation path> # edit here to set installation path
+    module load terraferma
+
+This can be very useful for running TerraFERMA but can also be used during installation.  Loading this module file after the
+installation of petsc means that all subsequent commands setting the environment detailed abovecan be skipped during the
+installation process.
 
 # Installation via Dorsal
 
