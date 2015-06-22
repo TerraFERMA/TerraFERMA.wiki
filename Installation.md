@@ -31,7 +31,7 @@ TerraFERMA has three major dependencies:
 
 * [PETSc](https://www.mcs.anl.gov/petsc)
 * [FEniCS](http://fenicsproject.org)
-* [SPuD](http://www3.imperial.ac.uk/earthscienceandengineering/research/amcg/spud)
+* [SPuD](https://www.imperial.ac.uk/engineering/departments/earth-science/research/research-groups/amcg/software/spud/)
 
 In the course of installing these we also end up installing some of their dependencies:
 
@@ -59,9 +59,19 @@ In addition we have some lighter-weight dependencies on, for example, version co
 * [NumPy](http://www.numpy.org/)
 * [SciPy](http://www.scipy.org/)
 * [matplotlib](http://matplotlib.org/)
+* [PLY](http://www.dabeaz.com/ply/)
+* [SymPy](http://www.sympy.org/)
+* [pytest](http://pytest.org/latest/)
 * [SWIG](http://www.swig.org/)
+* [Boost](http://www.boost.org/)
+* [Eigen](http://eigen.tuxfamily.org/)
+* [VTK](http://www.vtk.org/)
+* [HDF5](https://www.hdfgroup.org/HDF5/)
+* [CppUnit](http://sourceforge.net/projects/cppunit/)
+* [GMsh](http://geuz.org/gmsh/)
 
-Luckily, in Ubuntu the installation of these is trival (assuming sudo permissions):
+Many of these are dependencies of either PETSc or FEniCS rather than TerraFERMA directly.  Luckily, in Ubuntu the installation of
+these is trival (assuming sudo permissions are available):
 
     sudo apt-get install git \
                          gcc g++ gfortran \
@@ -74,7 +84,22 @@ Luckily, in Ubuntu the installation of these is trival (assuming sudo permission
                          python-numpy \
                          python-scipy \
                          python-matplotlib \
-                         swig2.0
+                         python-ply \
+                         python-sympy \
+                         python-pytest \
+                         swig2.0 \
+                         libboost-dev \
+                         libboost-filesystem-dev \
+                         libboost-program-options-dev \
+                         libboost-system-dev \
+                         libboost-thread-dev \ 
+                         libboost-iostreams-dev \
+                         libeigen3-dev \
+                         libvtk5-dev libvtk5.8-qt4 \
+                         python-vtk libvtkgdcm-java \
+                         libhdf5-openmpi-dev \
+                         libcppunit-dev \
+                         gmsh
 
 This leaves only the major dependencies of [PETSc](#petsc), [FEniCS](#fenics) and [SPuD](#spud).
 
@@ -101,6 +126,7 @@ Once downloaded, change into the petsc directory:
 
 and configure with instructions to download and install the majority of our second tier of dependencies above:
 
+    export PETSC_PREFIX=<petsc installation path>   # edit here to enter an installation prefix
     ./configure --with-clanguage=C++ \
                 --with-shared-libraries=1 \
                 --download-suitesparse=1 \
@@ -111,8 +137,8 @@ and configure with instructions to download and install the majority of our seco
                 --download-blacs=1 \
                 --download-scalapack=1 \
                 --download-mumps=1 \
-                --with-debugging=0 \                # only recommended for production runs
-                --prefix=<petsc installation path>  # edit here to enter an installation path
+                --with-debugging=0 \
+                --prefix=$PETSC_PREFIX
 
 Note that we typically provide a prefix for installation, which needs modifying above.  Following successful configuration, build
 PETSc using:
@@ -122,13 +148,13 @@ PETSc using:
 where, again, the directory and architecture will need modifying.  The PETSc configure process will guide you through the correct
 values here and it is normally easier just to copy the commands they suggest.
 
-Finally, once the build is complete, install PETSc to your prefix installation path:
+Finally, once the build is complete, install PETSc to your installation prefix:
 
-    make PETSC_DIR=<petsc clone path> PETSC_ARCH=<architecture> all
+    make PETSC_DIR=<petsc clone path> PETSC_ARCH=<architecture> install
 
 We also recommend you run the PETSc tests:
 
-    make PETSC_DIR=<petsc installation path> PETSC_ARCH="" test
+    make PETSC_DIR=$PETSC_PREFIX PETSC_ARCH="" test
 
 to double check that the installation was succesful.
 
@@ -163,20 +189,22 @@ suitable location:
 
 The first four components (UFL, FIAT, Instant and FFC) require only a simple python based configuration process:
 
+    export FENICS_PREFIX=<fenics installation path>    # edit here to enter an installation prefix
+
     cd ufl
-    python setup.py install --prefix=<fenics installation path>
+    python setup.py install --prefix=$FENICS_PREFIX
     cd ../
 
     cd fiat
-    python setup.py install --prefix=<fenics installation path>
+    python setup.py install --prefix=$FENICS_PREFIX
     cd ../
 
     cd instant
-    python setup.py install --prefix=<fenics installation path>
+    python setup.py install --prefix=$FENICS_PREFIX
     cd ../
 
     cd ffc
-    python setup.py install --prefix=<fenics installation path>
+    python setup.py install --prefix=$FENICS_PREFIX
     cd ../
 
 where the installation path should be modified above.
@@ -187,68 +215,188 @@ DOLFIN uses cmake for configuration, which allows out of tree builds:
     mkdir build
     cd build
 
-Typically we reuse the dependencies installed via PETSc by configuring DOLFIN to find them.  In addition we need to set some
-environment variables so that we can find PETSc and the other FEniCS components:
+In addition we need to set some environment variables so that we can find PETSc and the other FEniCS components:
 
-    export PETSC_DIR=<petsc installation path>                         # edit here
-    export ...
+    export PETSC_DIR=$PETSC_PREFIX
+    export PATH=$FENICS_PREFIX/bin:$PATH
+    export PYTHONPATH=$FENICS_PREFIX/lib/python2.7/site-packages:$PYTHONPATH
+
+Rather than setting environment variables manually like above, we generally use environment modules to more easily manage these
+variables (see [below](#environment-modules)) but for simplicity stick to the manual method in this explanation.  Once the
+environment is set by your preferred method, DOLFIN can be configured using:
 
     cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo \
           -DDOLFIN_ENABLE_CHOLMOD:BOOL=OFF \
           -DDOLFIN_ENABLE_UMFPACK:BOOL=OFF \
           -DDOLFIN_ENABLE_TRILINOS:BOOL=OFF \
           -DDOLFIN_ENABLE_SLEPC:BOOL=OFF  \
-          -DCHOLMOD_LIBRARY=${PETSC_DIR}/lib/libcholmod.a \
-          -DCHOLMOD_INCLUDE_DIRS=${PETSC_DIR}/include \
-          -DSUITESPARSECONFIG_LIBRARY=${PETSC_DIR}/lib/libsuitesparseconfig.a \
-          -DAMD_INCLUDE_DIRS=${PETSC_DIR}/include \
-          -DAMD_LIBRARIES=${PETSC_DIR}/lib/libamd.a \
-          -METIS_LIBRARY=${PETSC_DIR}/lib/libmetis.so \
+          -DMETIS_LIBRARY=${PETSC_DIR}/lib/libmetis.so \
           -DPARMETIS_INCLUDE_DIRS=${PETSC_DIR}/include \
           -DPARMETIS_LIBRARY=${PETSC_DIR}/lib/libparmetis.so \
-          -DUMFPACK_INCLUDE_DIRS=${PETSC_DIR}/include \
-          -DUMFPACK_LIBRARY=${PETSC_DIR}/lib/libumfpack.a \
-          -DDOLFIN_ENABLE_CGAL:BOOL=OFF \
           -DDOLFIN_ENABLE_TESTING:BOOL=ON \
-          -DCMAKE_INSTALL_PREFIX=<fenics installation path> \          # edit here
+          -DCMAKE_INSTALL_PREFIX=${FENICS_PREFIX} \
           ../.
 
 Once configured, DOLFIN can be built in the build directory:
 
     make
 
-And then installed to the selected installation path:
+And then installed to the selected installation prefix:
 
     make install
 
-Thereby completing the installation of FEniCS.
+Thereby completing the installation of FEniCS.  Setting the following environment variables will allow your installation to be found
+and used by TerraFERMA:
+
+    export LD_LIBRARY_PATH=$FENICS_PREFIX/lib:$LD_LIBRARY_PATH
+    export PKG_CONFIG_PATH=$FENICS_PREFIX/lib/pkgconfig:$PKG_CONFIG_PATH
 
 #### SPuD
 
 Detailed installation instructions for SPuD are available on its
-[homepage](http://www3.imperial.ac.uk/earthscienceandengineering/research/amcg/spud).  It can be most easily installed via the
+[homepage](https://www.imperial.ac.uk/engineering/departments/earth-science/research/research-groups/amcg/software/spud/).  On
+Ubuntu, it can be most easily installed via the
 available packages.
 
-First, tell apt about the repositories:
+First, tell apt about the repositories and update the package lists:
 
-    sudo apt add-repository ...
+    sudo apt-add-repository ppa:fluidity-core/ppa
+    sudo apt-get update
 
-Then, ....
+Then, install the spud components:
 
+    sudo apt-get install libspud-dev diamond python-spud spudtools
 
-Alternatively SPuD can be installed from source.
+Alternatively, SPuD can be installed from source.
 
+First, make sure your system has [bzr](http://bazaar.canonical.com/en/) installed:
 
-Something about setting up schemas...
+    sudo apt-get install bzr
 
+Then, checkout the source into a suitable location:
+
+    bzr co lp:spud
+
+The spud source is now ready for configuration, building and installation:
+
+    cd spud
+    export SPUD_PREFIX=<spud installation path>   # edit here to enter an installation prefix
+    ./configure --prefix=$SPUD_PREFIX
+    make
+    make install
+
+If installing from source you will need to set:
+
+    export SPUD_DIR=$SPUD_PREFIX
+
+in order for TerraFERMA to find the installation in the next step.  Additionally, when running TerraFERMA you will need to have set:
+
+    export PATH=$SPUD_PREFIX/bin:$PATH
+    export LD_LIBRARY_PATH=$SPUD_PREFIX/lib:$LD_LIBRARY_PATH
+    export PYTHONPATH=$SPUD_PREFIX/lib/python2.7/site-packages:$PYTHONPATH
 
 ### TerraFERMA
+
+Once all the dependencies are installed, we can finally begin building the library component of TerraFERMA.  First clone it into a
+suitable location:
+
+    git clone https://github.com/TerraFERMA/TerraFERMA.git
+
+Like [FEniCS](#fenics), TerraFERMA uses cmake so allows out of tree builds:
+
+    cd TerraFERMA
+    mkdir build
+    cd build
+    export TF_PREFIX=<terraferma installation path>  # edit here to enter an installation prefix
+    cmake -DCMAKE_INSTALL_PREFIX=${TF_PREFIX} \
+          ../.
+
+where a suitable installation path needs to be specified.  Building and installing then simply involves:
+
+    make
+    make install
+
+Before using TerraFERMA you need to set some additional environment variables:
+
+    export PATH=$TF_PREFIX/bin:$PATH
+    export PYTHONPATH=$TF_PREFIX/lib/python2.7/site-packages:$PYTHONPATH
+    export TF_CMAKE_PATH=$TF_PREFIX/share/terraferma/cpp
+    export CMAKE_MODULE_PATH=$TF_PREFIX/share/buckettools/cmake/modules
+    export DIAMOND_CONFIG_PATH=$TF_PREFIX/share/buckettools/diamond:$DIAMOND_CONFIG_PATH
+
+### Final Steps
+
+#### Testing
+
+Once installed and the environment is set correctly, we recommend running the TerraFERMA test suite to confirm that everything has
+been configured correctly.  To do this, in the build directory simply run:
+
+    make test
+
+This builds, runs and interrogates a series of short tests, mainly consisting of manufactured solution convergence tests and other
+simple (but fundamental) problems.  This may take some time however at the end the number of passes and failures will be reported
+along with a summary of the names of any failing tests.
+
+To find out more about this testing stage and to see the current status of our buildbots please see the [supported
+platforms](Supported Platforms) page.
+
+#### Environment variables
+
+Setting all the environment variables above can be annoying, especially as many of them will need to be set every time TerraFERMA is
+run in a new shell.  To make this easier both DOLFIN and TerraFERMA produce configuration files that can be sourced (manually or
+from your shell configuration file) to correctly set the environment.  Details about the location of these files are printed to screen after
+installation of each package.
+
+In addition to sourcing these files, you should set:
+
+    export PETSC_DIR=$PETSC_PREFIX
+
+and, if you installed SPuD from source:
+
+    export SPUD_DIR=$SPUD_PREFIX
+    export PATH=$SPUD_PREFIX/bin:$PATH
+    export LD_LIBRARY_PATH=$SPUD_PREFIX/lib:$LD_LIBRARY_PATH
+    export PYTHONPATH=$SPUD_PREFIX/lib/python2.7/site-packages:$PYTHONPATH
+
+This can still be inconvenient if you wish to change environments.  To improve this situation we generally use
+environment modules to manage our shell environment.
+
+Environment modules can be installed on Ubuntu using apt:
+
+    sudo apt-get install environment-modules
+
+after which you should open a new terminal.
+
+You then need module files that correctly configure the environment.  We split these up by pacakge so that we have at least three
+files:
+
+* `petsc`:
+
+    #%Module1.0#####################################################################
+    ##
+    ## modules modulefile
+    ##
+    proc ModulesHelp { } {
+        global mpich_bin
+    
+        puts stderr "\tPETSc maint 3.5 debug"
+        puts stderr ""
+    }
+    
+    module-whatis   "PETSc maint 3.5 debug"
+    
+    set     petsc_dir /usr/local/petsc/maint-3.5/debug
+    set     petsc_lib $petsc_dir/lib
+    set     petsc_bin $petsc_dir/bin
+    
+    prepend-path    PATH            $petsc_bin
+    prepend-path    LD_LIBRARY_PATH $petsc_lib
+    prepend-path    PYTHONPATH      $petsc_lib/python2.7/site-packages
+    setenv          PETSC_DIR       $petsc_dir
+
 
 
 
 # Installation via Dorsal
 
-# Extras
-
-Environment modules
 
