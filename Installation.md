@@ -112,7 +112,7 @@ We maintain our own fork of PETSc at [https://bitbucket.org/tferma/petsc](https:
 writing there are no modifications when compared to the [main PETSc repository](https://bitbucket.org/petsc/petsc) (except that our
 fork tends to lag behind the main repository).  We maintain a
 separate fork simply as a method of marking the latest version that TerraFERMA is known to compile with, which is typically on the
-```maint``` branch.
+`maint` branch.
 
 To get our PETSc fork (and preferred branch), simply clone:
 
@@ -178,7 +178,7 @@ Unlike with PETSc, these forks do differ from the main repositories ([UFL](https
 and extra features to allow them to interact with TerraFERMA.  At the time of writing these modifcations exist mostly in DOLFIN,
 with some minor changes to FFC.  This varies as features and bug fixes get merged into the main FEniCS repositories.
 
-For a typical production build we use the ```tferma-master``` branch of our forks, which is the default branch after cloning into a
+For a typical production build we use the `tferma-master` branch of our forks, which is the default branch after cloning into a
 suitable location:
 
     git clone https://bitbucket.org/tferma/ufl.git
@@ -372,28 +372,29 @@ files:
 
 * `petsc`:
 
-    #%Module1.0#####################################################################
-    ##
-    ## modules modulefile
-    ##
-    proc ModulesHelp { } {
-        global mpich_bin
-    
-        puts stderr "\tPETSc maint 3.5 debug"
-        puts stderr ""
-    }
-    
-    module-whatis   "PETSc maint 3.5 debug"
-    
-    set     petsc_dir /usr/local/petsc/maint-3.5/debug
-    set     petsc_lib $petsc_dir/lib
-    set     petsc_bin $petsc_dir/bin
-    
-    prepend-path    PATH            $petsc_bin
-    prepend-path    LD_LIBRARY_PATH $petsc_lib
-    prepend-path    PYTHONPATH      $petsc_lib/python2.7/site-packages
-    setenv          PETSC_DIR       $petsc_dir
+```
+#%Module1.0#####################################################################
+##
+## modules modulefile
+##
+proc ModulesHelp { } {
+    global mpich_bin
 
+    puts stderr "\tPETSc maint 3.5 debug"
+    puts stderr ""
+}
+
+module-whatis   "PETSc maint 3.5 debug"
+
+set     petsc_dir /usr/local/petsc/maint-3.5/debug
+set     petsc_lib $petsc_dir/lib
+set     petsc_bin $petsc_dir/bin
+
+prepend-path    PATH            $petsc_bin
+prepend-path    LD_LIBRARY_PATH $petsc_lib
+prepend-path    PYTHONPATH      $petsc_lib/python2.7/site-packages
+setenv          PETSC_DIR       $petsc_dir
+```
 
 
 
