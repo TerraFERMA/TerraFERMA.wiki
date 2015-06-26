@@ -5,8 +5,6 @@
 * [Options](#Options)
 * [Code Structure](#Code Structure)
 
-
-
 # Jargon
 
 # Cookbook
