@@ -1,11 +1,10 @@
 [Home](Home)
 
 * [Manual Installation](#manual-installation)
-* [Installation via Dorsal](#installation-via-dorsal)
+* [Scripted Installation](#scripted-installation)
 
 [TerraFERMA](http://terraferma.github.io) has numerous dependencies so can be a little daunting to install.  Here we provide
-instructions for installing [manually](#manual-installation) and via a modified version of the [Dorsal
-script](#installation-via-dorsal), originally designed for [FEniCS](http://fenicsproject.org).
+instructions for installing [manually](#manual-installation) and [using a script](#scripted-installation).
 
 Creating an executable using TerraFERMA is a two step process.  The instructions below detail the installation of a standalone
 library and supporting scripts and other files that, together with various dependencies, provide an interface for the user
@@ -17,7 +16,7 @@ to describe their model.  User input is then required before an executable is ge
 ## Ubuntu 14.04
 
 These instructions describe the installation of TerraFERMA on a clean [Ubuntu](http://www.ubuntu.com) 14.04LTS system however they are known to work
-on more recent versions as well.  Installation on a range of Ubuntu versions is also possible using [Dorsal](#installation-via-dorsal) however by default that method installs a lot of dependencies that may duplicate previously installed packages.  This
+on more recent versions as well.  Installation on a range of Ubuntu versions is also possible using the [Dorsal](#dorsal) script however by default that method installs a lot of dependencies that may duplicate previously installed packages.  This
 guide is therefore intended to be customizable by more experienced users so that such duplication may be avoided.
 
 [Ubuntu](http://www.ubuntu.com) is our primary development platform and where we have most experience/resources for fixing problems.
@@ -359,7 +358,7 @@ and, if you installed SPuD from source:
     export PYTHONPATH=$SPUD_PREFIX/lib/python2.7/site-packages:$PYTHONPATH
 
 This can still be inconvenient if you wish to change environments.  To improve this situation we generally use
-environment modules to manage our shell environment.
+[environment modules](http://modules.sourceforge.net/) to manage our shell environment.
 
 Environment modules can be installed on Ubuntu using apt:
 
@@ -377,8 +376,7 @@ files:
 proc ModulesHelp { } {
         puts stderr "\tSets environment for PETSc maint (TerraFERMA installation)"
 }
-
-module-whatis   "PETSc maint (TerraFERMA)"
+module-whatis "PETSc maint (TerraFERMA)"
 
 set petsc_prefix <petsc installation path> # edit here to enter the installation prefix
 
@@ -455,10 +453,113 @@ from source) and placed in a suitable location (modulefile installation path).  
     module use <modulefile installation path> # edit here to set installation path
     module load terraferma
 
-This can be very useful for running TerraFERMA but can also be used during installation.  Loading this module file after the
+This can be very useful for running TerraFERMA but can also be used during installation.  Loading this module file *after* the
 installation of petsc means that all subsequent commands setting the environment detailed abovecan be skipped during the
 installation process.
 
-# Installation via Dorsal
+# Scripted Installation
+
+## Dorsal
+
+[Dorsal](https://bitbucket.org/fenics-project/dorsal-retired) was the installation script for FEniCS before being retired in favor
+of [HashDist](https://hashdist.github.io/).  We still maintain our own branch of [Dorsal](https://bitbucket.org/tferma/dorsal) for
+TerraFERMA (and dependency) installations and use it to test TerraFERMA on our [supported platforms](Supported Platforms).  These
+builds are generally on clean operating systems so some modification of the instructions below may be necessary.
+
+While more platforms are supported by this installation method, Dorsal will install a large number of dependencies from source that
+may be unecessary on your system.  If you want to link to existing packages already available to you, we suggest you read and
+appropriately modify the
+[manual installation](#manual-installation) instructions.
+
+### Set-Up
+
+Clone our Dorsal branch into a suitable location:
+
+    git clone https://bitbucket.org/tferma/dorsal.git
+    cd dorsal
+
+Then, either modify `dorsal.cfg` or add your own `local.cfg` file (below in the main repository directory:
+
+* `local.cfg`:
+
+```
+# Meta-project to build
+PROJECT=TerraFERMA
+# Where do you want the downloaded source files to go?
+DOWNLOAD_PATH=<dorsal download path>  # edit here to set the download path
+# Where do you want the compiled software installed?
+INSTALL_PATH=<dorsal installation path> # edit here to set the installation path
+# How many processes would you like to build using?
+PROCS=1
+# For TerraFERMA the two following variables should be set to false
+STABLE_BUILD=false
+USE_SNAPSHOTS=false
+```
+
+where you should edit the `DOWNLOAD_PATH` and `INSTALL_PATH` to set the location where packages should be first downloaded and
+second installed to. 
+
+### Installation
+
+Once the configuration has been set-up, Dorsal can be started using:
+
+    ./dorsal.sh
+
+Dorsal will attempt to recognise your platform and, *if it is supported*, automatically load the instructions for it.  If it fails but you believe there is
+a platform configuration file in `TerraFERMA/platforms/supported` that should work for your system you may also invoke Dorsal using:
+
+    ./dorsal.sh TerraFERMA/platforms/supported/<platform name>.platform
+
+where the appropriate platform name should be inserted.
+
+Dorsal will then provide instructions for installation on the selected platform.  These generally include installing a
+range of packages or adding various repositories.  If you do not have sufficient privileges on your system to follow these
+instructions, send them (or the relevant platform file), to your system administrator for installation.
+
+Once the dependencies are installed press enter to continue (or restart Dorsal).  Packages being installed from source will then be
+downloaded and installed to the locations you specified above.  This step can take a significant amount of time.
+
+#### Troubleshooting
+
+If a package fails to install a good place to start troubleshooting is in the source directory for that package.  This can be found
+at in the `$DOWNLOAD_PATH/<package name>` directory.  Each package will generate a configure (`dorsal_configure.log`) and build
+(`dorsal_build.log`) log file that will provide extra information on what has gone wrong.  For [supported platforms](Supported
+Platforms) please report problems on the [issue tracker](https://github.com/terraferma/terraferma/issues).
+
+### Final Steps
+
+#### Environment
+
+After installing TerraFERMA it is necessary to correctly set your environment before using it.  Dorsal will produce both an
+environment configuration file and an environment module file to do this.  Depending on your preferences, either can be used.
+
+Using the configuration file simply source it to set your environment:
+
+    source terraferma.conf
+
+If you prefer to use [environment modules](http://modules.sourceforge.net/) then, assuming you already have the package installed on
+your system (see [manual installation](#manual-installation) for an example of this on Ubuntu), simply:
+
+    module use <dorsal installation path>/share/dorsal
+
+where you should edit the installation path to match the `$INSTALL_PATH` used above, and:
+
+    module load terraferma.configmodule
+
+#### Testing
+
+Once installed and the environment is set correctly, we recommend running the TerraFERMA test suite to confirm that everything has
+been configured correctly.  To do this, simply run:
+
+    run_tftests
+
+This builds, runs and interrogates a series of short tests, mainly consisting of manufactured solution convergence tests and other
+simple (but fundamental) problems.  This may take some time however at the end the number of passes and failures will be reported
+along with a summary of the names of any failing tests.
+
+To find out more about this testing stage and to see the current status of our buildbots please see the [supported
+platforms](Supported Platforms) page.
+
+
 
 
