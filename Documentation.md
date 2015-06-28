@@ -100,7 +100,7 @@ that the form belongs to (and not conflict with any of the system, field or coef
 Forms are order dependent within a [nonlinear solver](#nonlinear_solver).  Each form within the solver has access to what was
 written in the previous forms of that solver.  This can be particularly useful if, for instance, you are deriving the Jacobian by
 taking the derivative of the residual.  In addition all forms can access the [UFL](#ufl) specified within global parameters
-(`/global_parameters/ufl).
+(`/global_parameters/ufl`).
 
 ### functional
 
