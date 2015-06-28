@@ -167,21 +167,110 @@ preprocessing checks to test for conflicts before building.
 
 ### linear_solver
 
+A *linear solver* describes the solver method applied at every iteration of the nonlinear solver.  It contains an [iterative
+method](#iterative_method) and a [preconditioner](#preconditioner) and may optionally contain information about any null spaces
+that affect the solver.
+
 ### iterative_method
+
+The *iterative method* describes a PETSc [KSP](#ksp) object for solving linear equations.  It accepts any PETSc KSP type but the most commonly
+used are available through a drop-down list.  Most require an error tolerance and the maximum number of iterations in which to
+achieve that error to be specified.  Additionally various "monitors" can be set, that output diagnostic information about the solve
+to either the log file or other specialized output files.
 
 ### preconditioner
 
+The *preconditioner* describes a PETSc [PC](#pc) object for preconditioning the [iterative method](#iterative_method) described
+above.  It accepts any PETSc PC type but the most commonly used are available through a drop-down list. Some of these should be accessed
+through the list as various preconditioner specific options are available.  For example the `ksp` and `fieldsplit` preconditioners
+allow the specification of nested [linear solvers](#linear_solver), options for which are provided automatically.
+
+The PETSc `fieldsplit` preconditioner is particularly useful for solving coupled multi-physics problems.  Subblocks of the matrix may be
+described (using [field](#field) names, components (for non-scalar fields), region (describing regions of the mesh) or boundary
+(describing boundaries of the mesh) ids) and solved separately as a preconditioner for the larger coupled system of equations.
+Multiple levels of `fieldsplit` may be easily described using the hierarchical options system in TerraFERMA.
+
 ### diagnostics
+
+Various *diagnostic* outputs are available from simulations run in TerraFERMA.  These include [statistics](#statistics) and
+[detectors](#detectors) files as well as [steady state](#steady_state) and [convergence](#convergence) monitors.  All of these are
+written to custom data files (derived from the output format used by [Fluidity](http://fluidityproject.github.io/)) that can be
+easily interogated in python or quickly plotted (see [additional tools](Additional Tools)).  [Visualization](#visualization) output
+is also available.
+
+All TerraFERMA executables can be run with the command line flags `-v<level>` and `-l`.  `-v` controls the level of verbosity and
+uses the same levels as [DOLFIN](#dolfin) from FEniCS.  A good starting level (and the default in simulations run through our helper
+scripts (see [running TerraFERMA](Running TerraFERMA) and [additional tools](Additional Tools)) is `-vINFO`, which will print
+various information to stdout and stderr about the progress of a simulation.  If also run with `-l` simulations will redirect stdout
+and stderr to `terraferma.log-<process rank>` and `terraferma.err-<process rank>` respectively.  Looking through these log can
+provide additional useful diagnostic debugging output.  In particular some of the monitors available in the [linear
+solvers](#linear_solver) are output here.
 
 ### statistics
 
+The *statistics* file (`<output_base_name>.stat` where the output base name is set under `/io/output_base_name`) contains the
+minimum and maximum of all selected [fields](#field) and [coefficients](#coefficient) at every statistics dump period
+(`/io/dump_periods/statistics_period` or `/io/dump_periods/statistics_period_in_timesteps`).  In addition selected fields will have the
+minimum and maximum of their residuals output.  The minimum and maximum are taken as the smallest and largest values of function vectors (fields and
+coefficients of type function) or the smallest and largest values of coefficients (of type expression or constant) evaluated at the
+mesh vertices.   The statistics file is also where all functional values are written by default.  The file is easily parseable and
+plottable (see [additional tools](Additional Tools)).
+
 ### detectors
+
+The *detectors* options enable static point evaluations of selected [fields](#field) and [coefficients](#coefficients).  Their locations are described under
+`/io/detectors` and the resulting locations and values are output to the detectors file (`<output_base_name>.det` where the output base name is
+set under `/io/output_base_name`) at every detectors dump period (`/io/dump_periods/detectors_period` or
+`/io/dump_periods/detectors_period_in_timesteps`).  The detectors file is easily parseable and plottable (see [additional
+tools](Additional Tools)).
+
+### steady_state
+
+The *steady state* options enable time-dependent simulations to be monitored for and terminated upon detection of a steady state
+(given some tolerance specified under `/timestepping/steady_state`).
+In addition the change in the [fields](#field) and [functionals](#functional) selected to be monitored for a steady state are output
+to the steady state file (`<output_base_name>.steady` where the output base name is
+set under `/io/output_base_name`) at every steady state dump period (`/io/dump_periods/steady_state_period` or
+`/io/dump_periods/steady_state_period_in_timesteps`).  The steady state file is easily parseable and plottable (see [additional
+tools](Additional Tools)).
 
 ### convergence
 
+The *convergence* of various iterations within TerraFERMA can be monitored in a number of ways.  For example PETSc objects like [SNES](#snes) [nonlinear
+solvers](#nonlinear_solver) and [linear solvers](#linear_solver) can have their residual and preconditioned residuals monitored,
+outputing them to the [log file](#diagnostics) during each solve.  If a more parseable format is required then convergence files
+(`<output_base_name>_....conv` where output base name is set under `/io/output_base_name` and the rest of the file name depends on
+the object being monitored but generally includes the system name and the object name and type) can be activated under monitors to have various
+convergence monitoring norms output to a parseable and plottable file (for more details on how to parse and plot these files see
+[additional tools](Additional Tools)).  Outputting convergence files does carry an additional computational expense so should not
+generally be done during production runs.
+
 ### visualization
 
+TerraFERMA outputs *visualization* files in [VTK](http://www.vtk.org/) format.  The values of [fields](#field) and
+[coefficients](#coefficient) selected to include in visualization output are included in the visualization files
+(`<output_base_name>.pvd`, which wraps `<output_base_name><visualization dump number>.vtu`, where output base name is set under
+`/io/output_base_name`) every visualization dump period (`/io/dump_periods/visualization_period` or
+`/io/dump_periods/visualization_period_in_timesteps`).  
+
+Additional visualization output is available to monitor solver convergence.
+These convergence visualization files will have longer names, identifying the system and solver name and possibly type, and will incur additional computational
+expense to output.  
+
+It is possible to select the function space the visualization is output on under `/io/visualization/element`
+from the short list supported by VTK.  This defaults to P1, equivalent of evaluating/interpolating all selected fields and
+coefficients to the mesh vertices. If a simulation defines and uses more than one mesh, then separate visualization output files will be generated
+for each mesh and the fields and coefficients will be assigned to a mesh based on the [system](#system) in which they are defined.
+
+We generally use [paraview](http://www.paraview.org/) to view the visualization output files.
+
 ### buckettools
+
+*Buckettools* is not an option in TerraFERMA, however you will see the term in a number of places.  It arises because the [installable
+library component](Installation) of TerraFERMA is hierarchical, in a manner reminiscent of the hierarchy of [options](#options)
+presented to the user.  The highest level object in this hierarchy is known as the *bucket*, because we throw all the information
+needed to run the simulation into it.  Therefore, the suite of tools, objects and the library itself has become known as
+*buckettools*.  For more information about the code structure of TerraFERMA (and buckettools) see [below](#code-structure).
 
 ## Dependencies
 
@@ -203,6 +292,8 @@ documentation for each of the principal dependencies can be found here:
 * PC - Preconditioners
 
 * SNES - Scalable Nonlinear Equations Solvers
+
+* IS
 
 ### FEniCS
 
