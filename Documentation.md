@@ -430,6 +430,13 @@ tracker](https://github.com/terraferma/terraferma/issues) for us to improve.
 
 # Code Structure
 
+TerraFERMA principally comprises two components, [an installable library and assorted tools](Installation) known as *buckettools*
+and an options specific executable that links to *buckettools* and is used at [runtime](Running TerraFERMA).  
+
+*Buckettools* is the core of TerraFERMA, containing the vast majority of the code, written in C++ and python.  It is designed, in principle, to be a standalone library
+
+<iframe src="https://raw.githubusercontent.com/TerraFERMA/TerraFERMA/master/cpp/main.cpp"></iframe>
+
 ![TerraFERMA principal class structure](figures/classstructure.png "Figure 1. Principal 'bucket' classes of TerraFERMA.  Colors are co-ordinated with Figure 2.")
 
 ![TerraFERMA runtime flowchart](figures/flowchart.png "Figure 2. Flowchart describing the standard runtime configuration of TerraFERMA.  Colors are co-ordinated with the class structure in Figure 1.")
