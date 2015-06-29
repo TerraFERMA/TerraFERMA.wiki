@@ -430,3 +430,5 @@ tracker](https://github.com/terraferma/terraferma/issues) for us to improve.
 # Code Structure
 
 ![TerraFERMA primary class structure](figures/classstructure.png)
+
+![TerraFERMA flowchart](figures/flowchart.png)
