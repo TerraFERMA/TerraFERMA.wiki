@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-**Contents**
+[Home](Home)
 
 - [Manual Installation](#manual-installation)
   - [Ubuntu 14.04](#ubuntu-1404)
