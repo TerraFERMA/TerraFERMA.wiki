@@ -420,8 +420,9 @@ The [glossary](#glossary) above describes some of the key syntax used in [TerraF
 [dependencies](#dependencies).  However, a typical options file can have many more options than those described above.  To help cope with
 this we have described each option within the TerraFERMA [schema](#schema) so that as a user browses the options tree in
 [diamond](#diamond), each available option should be briefly explained in the 'description' frame.  To make this more easily accesible we also
-provide [these descriptions online](https://github.com/TerraFERMA/schema-documentation/blob/master/terraferma_options.md) in an easier to read and reference
-format.
+provide these descriptions online in an easier to read and reference format:
+
+* [terraferma_options](https://github.com/TerraFERMA/schema-documentation/blob/master/terraferma_options.md) 
 
 While we have tried to document as much as possible as we have developed TerraFERMA, we recognize that some of these descriptions may be short
 (or non-existant).  Please raise any confusing or missing descriptions as an issue on the [issue
@@ -432,3 +433,6 @@ tracker](https://github.com/terraferma/terraferma/issues) for us to improve.
 ![TerraFERMA principal class structure](figures/classstructure.png "Figure 1. Principal 'bucket' classes of TerraFERMA.  Colors are co-ordinated with Figure 2.")
 
 ![TerraFERMA runtime flowchart](figures/flowchart.png "Figure 2. Flowchart describing the standard runtime configuration of TerraFERMA.  Colors are co-ordinated with the class structure in Figure 1.")
+
+![TerraFERMA development branch structure](figures/branchstructure.png "Figure 3. Flowchart describing the relationship between
+TerraFERMA's development branches.")

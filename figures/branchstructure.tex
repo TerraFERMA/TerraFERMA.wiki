@@ -1,0 +1,292 @@
+\documentclass[gc]{article}
+%\documentclass[gc,draft]{agutex}
+
+\usepackage{graphicx}
+\usepackage{units,tabularx,rotating,multirow,eucal}
+\usepackage{arydshln}
+\usepackage{amsfonts,amsmath,amssymb,amsthm,amsbsy,amssymb,bm}
+
+
+\usepackage{fullpage}
+\pagestyle{empty}
+\usepackage{tikz}
+
+\usetikzlibrary{shapes,arrows,backgrounds,calc,patterns,trees}
+% Define block styles
+\tikzstyle{decision} = [diamond, draw, fill=white, 
+    text width=4.5em, text badly centered, node distance=2cm, inner sep=0pt, aspect=2]
+\tikzstyle{block} = [rectangle, draw, fill=white, 
+    text width=5em, text centered, rounded corners, minimum height=4em]
+\tikzstyle{freeblock} = [rectangle, draw, fill=white, 
+    minimum width=5em, text centered, rounded corners, minimum height=4em]
+\tikzstyle{wideblock} = [rectangle, draw, fill=white, 
+    text width=7.5em, text centered, rounded corners, minimum height=4em]
+\tikzstyle{splitblock} = [rectangle split, rectangle split parts=2, draw, fill=white, 
+    text width=5em, text centered, rounded corners, minimum height=4em]
+\tikzstyle{arrow} = [draw, -latex', rounded corners]
+\tikzstyle{rarrow} = [draw, latex'-, rounded corners]
+\tikzstyle{line} = [draw, rounded corners]
+\tikzstyle{dashedline} = [draw, dashed]
+\tikzstyle{cloud} = [draw, ellipse,fill=red!20, node distance=3cm,
+    minimum height=2em]
+
+% Define the layers to draw the diagram
+\pgfdeclarelayer{background}
+\pgfdeclarelayer{foreground}
+\pgfsetlayers{background,main,foreground}
+
+\tikzstyle{texto} = [above, text width=6em, text centered]
+\newcommand{\background}[5]{%
+  \begin{pgfonlayer}{background}
+    \path (#1.west |- #2.north)+(-0.25,0.25) node (a1) {};
+    \path (#3.east |- #4.south)+(+0.25,-0.25) node (a2) {};
+    \path[fill=#5!20,rounded corners, draw=black!50, dashed]
+      (a1) rectangle (a2);
+  \end{pgfonlayer}}
+\newcommand{\widebackground}[5]{%
+  \begin{pgfonlayer}{background}
+    \path (#1.west |- #2.north)+(-0.5,0.5) node (a1) {};
+    \path (#3.east |- #4.south)+(+0.5,-0.5) node (a2) {};
+    \path[fill=#5!20,rounded corners, draw=black!50, dashed]
+      (a1) rectangle (a2);
+  \end{pgfonlayer}}
+
+% Place any maths notation which is also required in figures here.
+
+% Text abbreviations.
+\newcommand{\ie}{{\em{i.e., }}}
+\newcommand{\eg}{{\em{e.g., }}}
+\newcommand{\cf}{{\em{cf., }}}
+\newcommand{\wrt}{with respect to}
+\newcommand{\lhs}{left hand side}
+\newcommand{\rhs}{right hand side}
+\newcommand{\bucket}{{\em{TerraFERMA}}}
+
+% Commands definining mathematical notation.
+
+% This is for quantities which are physically vectors.
+\renewcommand{\vec}[1]{{\mbox{\boldmath$#1$}}}
+% Physical rank 2 tensors
+\newcommand{\tensor}[1]{\underline{\underline{#1}}}
+% This is for vectors formed of the value of a quantity at each node.
+\newcommand{\dvec}[1]{\underline{#1}}
+% This is for matrices in the discrete system.
+\newcommand{\mat}[1]{\mathrm{#1}}
+
+\renewcommand{\div}{\nabla\cdot}
+\newcommand{\grad}{\nabla}
+\newcommand{\curl}{\nabla\cross}
+
+% The domain boundary.
+\newcommand{\dOmega}{{\partial\Omega}}
+
+\DeclareMathOperator{\sgn}{sgn}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lemma}[thm]{Lemma}
+
+%\newcommand\qed{\hfill\mbox{$\Box$}}
+\newcommand{\re}{{\mathrm{I}\hspace{-0.2em}\mathrm{R}}}
+\newcommand{\inner}[2]{\langle#1,#2\rangle}
+\renewcommand\leq{\leqslant}
+\renewcommand\geq{\geqslant}
+\renewcommand\le{\leqslant}
+\renewcommand\ge{\geqslant}
+\renewcommand\phi{\varphi}
+\newcommand{\bmF}{\vec{F}}
+\newcommand{\bmphi}{\vec{\phi}}
+\newcommand{\bmn}{\vec{n}}
+\newcommand{\bmns}{{\textrm{\scriptsize{\boldmath $n$}}}}
+\newcommand{\bmi}{\vec{i}}
+\newcommand{\bmj}{\vec{j}}
+\newcommand{\bmk}{\vec{k}}
+\newcommand{\bmx}{\vec{x}}
+\newcommand{\bmu}{\vec{u}}
+\newcommand{\bmv}{\vec{v}}
+\newcommand{\bmr}{\vec{r}}
+\newcommand{\bma}{\vec{a}}
+\newcommand{\bmg}{\vec{g}}
+\newcommand{\bmU}{\vec{U}}
+\newcommand{\bmI}{\vec{I}}
+\newcommand{\bmq}{\vec{q}}
+\newcommand{\bmT}{\vec{T}}
+\newcommand{\bmM}{\vec{M}}
+\newcommand{\bmtau}{\vec{\tau}}
+\newcommand{\bmOmega}{\vec{\Omega}}
+\bmdefine{\bmphi}{\phi}
+\newcommand{\pp}{\partial}
+\newcommand{\kaptens}{\tensor{\kappa}}
+\newcommand{\tautens}{\tensor{\tau}}
+\newcommand{\sigtens}{\tensor{\sigma}}
+\newcommand{\etens}{\tensor{\dot\epsilon}}
+\newcommand{\ktens}{\tensor{k}}
+\newcommand{\half}{{\textstyle \frac{1}{2}}}
+\newcommand{\tote}{E}
+\newcommand{\inte}{e}
+\newcommand{\strt}{\dot\epsilon}
+\newcommand{\modu}{|\bmu|}
+% discretized pressure gradient operator/matrix
+\newcommand{\matC}{\mat G}
+% discretized stiffness matrix
+\newcommand{\matK}{\mat K}
+% Derivatives
+\renewcommand{\d}{\mathrm{d}}
+\newcommand{\D}{\mathrm{D}}
+\newcommand{\ddx}[2][x]{\frac{\d#2}{\d#1}}
+\newcommand{\ddxx}[2][x]{\frac{\d^2#2}{\d#1^2}}
+\newcommand{\ddt}[2][t]{\frac{\d#2}{\d#1}}
+\newcommand{\ddtt}[2][t]{\frac{\d^2#2}{\d#1^2}}
+\newcommand{\ppx}[2][x]{\frac{\partial#2}{\partial#1}}
+\newcommand{\ppxx}[2][x]{\frac{\partial^2#2}{\partial#1^2}}
+\newcommand{\ppt}[2][t]{\frac{\partial#2}{\partial#1}}
+\newcommand{\pptt}[2][t]{\frac{\partial^2#2}{\partial#1^2}}
+\newcommand{\DDx}[2][x]{\frac{\D#2}{\D#1}}
+\newcommand{\DDxx}[2][x]{\frac{\D^2#2}{\D#1^2}}
+\newcommand{\DDt}[2][t]{\frac{\D#2}{\D#1}}
+\newcommand{\DDtt}[2][t]{\frac{\D^2#2}{\D#1^2}}
+% Norms
+\newcommand{\Ltwo}{\ensuremath{L_2} }
+\newcommand{\Linfty}{\ensuremath{L_\infty} }
+% Basis functions
+\newcommand{\Qone}{\ensuremath{Q_1} }
+\newcommand{\Qtwo}{\ensuremath{Q_2} }
+\newcommand{\Qthree}{\ensuremath{Q_3} }
+\newcommand{\QN}{\ensuremath{Q_N} }
+\newcommand{\Pzero}{\ensuremath{P_0} }
+\newcommand{\Pone}{\ensuremath{P_1} }
+\newcommand{\Ptwo}{\ensuremath{P_2} }
+\newcommand{\Pthree}{\ensuremath{P_3} }
+\newcommand{\PN}{\ensuremath{P_N} }
+\newcommand{\Poo}{\ensuremath{P_1P_1} }
+\newcommand{\PoDGPt}{\ensuremath{P_{1\mathrm{DG}}P_2} }
+
+\newcommand{\metric}{\tensor{M}}
+\newcommand{\configureflag}[1]{\texttt{#1}}
+
+% Nonlinear relaxation parameter.
+\newcommand{\thetanl}{\theta_{\mathrm{nl}}}
+% Implicitness parameters.
+\newcommand{\thetac}{\theta_T}
+\newcommand{\thetau}{\theta_{\vec{u}}}
+
+% discrete vectors
+\newcommand\dvp{\dvec{p}}
+\newcommand\dvu{\dvec{u}}
+\newcommand\dvv{\dvec{v}}
+\newcommand\dvn{\dvec{n}}
+\newcommand\dvk{\dvec{k}}
+\newcommand\dvg{\dvec{g}}
+\newcommand\dvf{\dvec{f}}
+\newcommand\dvh{\dvec{h}}
+\newcommand\dvc{\dvec{T}}
+
+% Notation used in timestepping.
+\newcommand{\ustar}{\dvec{u}_*}
+\newcommand{\unew}{\dvec{u}^{n+1}}
+\newcommand{\uold}{\dvec{u}^{n}}
+\newcommand{\urelax}{u^{n+\thetanl}}
+\newcommand{\pinit}{\dvec{p}_0}
+\newcommand{\pnew}{\dvec{p}^{n+1}}
+\newcommand{\deltap}{\Delta\dvec{p}}
+
+\newcommand{\cnew}{\dvec{T}^{n+1}}
+\newcommand{\ctheta}{\dvec{T}^{n+\thetac}}
+\newcommand{\cold}{\dvec{T}^{n}}
+
+
+
+% Units
+\newcommand{\m}[1][]{\unit[#1]{m}}
+\newcommand{\mm}[1][]{\unit[#1]{mm}}
+\newcommand{\km}[1][]{\unit[#1]{km}}
+\newcommand{\s}[1][]{\unit[#1]{s}}
+\newcommand{\hrs}[1][]{\unit[#1]{hrs}}
+\newcommand{\invs}[1][]{\unit[#1]{s}\ensuremath{^{-1}}}
+\newcommand{\ms}[1][]{\unit[#1]{m\ensuremath{\,}s\ensuremath{^{-1}}}}
+\newcommand{\mss}[1][]{\unit[#1]{m\ensuremath{\,}s\ensuremath{^{-2}}}}
+\newcommand{\J}[1][]{\unit[#1]{J}}
+\newcommand{\K}[1][]{\unit[#1]{K}}
+\newcommand{\W}[1][]{\unit[#1]{W}}
+\newcommand{\PSU}[1][]{\unit[#1]{PSU}}
+\newcommand{\Pa}[1][]{\unit[#1]{Pa}}
+\newcommand{\kg}[1][]{\unit[#1]{kg}}
+\newcommand{\rads}[1][]{\unit[#1]{rad\ensuremath{\,}s\ensuremath{^{-1}}}}
+\newcommand{\kgmm}[1][]{\unit[#1]{kg\ensuremath{\,}m\ensuremath{^{-2}}}}
+\newcommand{\kgmmm}[1][]{\unit[#1]{kg\ensuremath{\,}m\ensuremath{^{-3}}}}
+\newcommand{\Nmm}[1][]{\unit[#1]{N\ensuremath{\,}m\ensuremath{^{-2}}}}
+\newcommand\Celsius{\ensuremath{^\circ}\unit{C}}
+
+% Dimensionless numbers
+\newcommand{\dimensionless}[1]{\mathrm{#1}}
+\renewcommand{\Re}{\dimensionless{Re}}
+\newcommand{\Ro}{\dimensionless{Ro}}
+\newcommand{\Fr}{\dimensionless{Fr}}
+\newcommand{\Bu}{\dimensionless{Bu}}
+\newcommand{\Ri}{\dimensionless{Ri}}
+\renewcommand{\Pr}{\dimensionless{Pr}}
+\newcommand{\Pe}{\dimensionless{Pe}}
+\newcommand{\Ek}{\dimensionless{Ek}}
+\newcommand{\Gr}{\dimensionless{Gr}}
+\newcommand{\Ra}{\dimensionless{Ra}}
+\newcommand{\Nu}{\dimensionless{Nu}}
+\newcommand{\Di}{\dimensionless{Di}}
+
+\newcommand*\patchAmsMathEnvironmentForLineno[1]{%
+  \expandafter\let\csname old#1\expandafter\endcsname\csname #1\endcsname
+  \expandafter\let\csname oldend#1\expandafter\endcsname\csname end#1\endcsname
+  \renewenvironment{#1}%
+     {\linenomath\csname old#1\endcsname}%
+     {\csname oldend#1\endcsname\endlinenomath}}%
+\newcommand*\patchBothAmsMathEnvironmentsForLineno[1]{%
+  \patchAmsMathEnvironmentForLineno{#1}%
+  \patchAmsMathEnvironmentForLineno{#1*}}%
+\AtBeginDocument{%
+\patchBothAmsMathEnvironmentsForLineno{equation}%
+\patchBothAmsMathEnvironmentsForLineno{align}%
+\patchBothAmsMathEnvironmentsForLineno{flalign}%
+\patchBothAmsMathEnvironmentsForLineno{alignat}%
+\patchBothAmsMathEnvironmentsForLineno{gather}%
+\patchBothAmsMathEnvironmentsForLineno{multline}%
+}
+
+\usepackage[final]{listings}
+\lstloadlanguages{[LaTeX]TeX,Python,bash,[gnu]Make,XML}
+
+\lstset{basicstyle=\ttfamily,
+  emph=anyfield,
+  emphstyle=\textit,
+  morekeywords={pure},
+  escapeinside=`'
+}
+
+\begin{document}
+
+\begin{tikzpicture}[shape=rectangle, rounded corners, align=left, scale=0.7, transform shape, node distance=2.5cm]
+    \node [wideblock] (master) {master};
+    \node [coordinate, below of=master, node distance=1.5cm] (split) {};
+    \node [coordinate, left of=split, node distance=2.9cm] (splitleft) {};
+    \node [coordinate, left of=splitleft, node distance=2.9cm] (splitleftleft) {};
+    \node [coordinate, right of=split, node distance=2.9cm] (splitright) {};
+    \node [coordinate, right of=splitright, node distance=2.9cm] (splitrightright) {};
+    \node [coordinate, below of=split, node distance=1.5cm] (belowsplit) {};
+    \node [coordinate, below of=split] (reallybelowsplit) {};
+    \node [wideblock, below of=splitleftleft] (feature1) {\emph{feature branch 1}};
+    \node [wideblock, below of=splitleft] (feature2) {\emph{feature branch 2}};
+    \node [wideblock, below of=splitrightright, dashed] (featuren) {\emph{feature branch n}};
+    \node [wideblock, below of=split, node distance=6.4cm] (dolfinmaster) {dolfin-master};
+    \node [coordinate, above of=dolfinmaster, node distance=1.5cm] (splitlower) {};
+    \node [coordinate, above of=splitlower, node distance=1.5cm] (abovesplitlower) {};
+    \path [rarrow] (master.south) -- (split) -- (feature1.north);
+    \path [rarrow] (master.south) -- (split) -- (feature2.north);
+    \path [rarrow, dashed] (master.south) -- (split) -- (featuren.north);
+    \path [rarrow, dashed] (master.south) -- (belowsplit);
+    \path [rarrow] (feature1.south) -- (splitlower) -- (dolfinmaster.north);
+    \path [rarrow] (feature2.south) -- (splitlower) -- (dolfinmaster.north);
+    \path [rarrow, dashed] (featuren.south) -- (splitlower) -- (dolfinmaster.north);
+    \path [line, dashed] (abovesplitlower) -- (dolfinmaster.north);
+    \node [rectangle, text width=10em, text badly ragged, minimum height=4em, right of=reallybelowsplit, node distance=9.5cm] (featurelabel) {feature branches}; 
+    \node [rectangle, text width=10em, text badly ragged, minimum height=4em, right of=master, node distance=9.5cm] {default production branch};
+    \node [rectangle, text width=10em, text badly ragged, minimum height=4em, right of=dolfinmaster, node distance=9.5cm] {main development branch};
+\end{tikzpicture}
+
+\end{document}
+
