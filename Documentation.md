@@ -5,6 +5,14 @@
 * [Options](#options)
 * [Code Structure](#code-structure)
 
+TerraFERMA provides a hierarchical options tree and front-end that allows the user to rapidly construct descriptions of multi-physics problems
+using finite elements.  Starting with a blank options file however can be a daunting task.  Here we attempt to give a brief overview
+of the syntax of TerraFERMA by providing a [glossary](#glossary) of key terms.  This can be useful to prepare new users for what
+they can expect when looking through the various options.  However, the best way to get to grips with TerraFERMA is by working
+through some of the worked examples described in the [cookbook](#cookbook).  A more comprehsive listing and description of all the
+options available is the [provided](#options) before a brief discussion of the overall [code structure](#code-structure), which is
+aimed at any developers or debuggers.
+
 # Glossary
 
 TerraFERMA adds a layer of control and guidance to the underlying libraries using a hierarchical options tree.  This is
@@ -368,7 +376,30 @@ TerraFERMA uses diamond as its front end as well as the front end to some of the
 
 # Cookbook
 
+The best way to understand TerraFERMA is to try using it.  Please [download and install](Installation) the code and
+then try some worked examples from the cookbook.  This is available (and citeable) through
+[figshare](http://figshare.com):
+
+* TerraFERMA cookbook (prototype version) [doi:10.6084/m9.figshare.1466786](http://dx.doi.org/10.6084/m9.figshare.1466786)
+
+and in the `tutorials` directory of the source code:
+
+    git clone https://github.com/TerraFERMA/TerraFERMA.git
+
+along with worked example input option files.
+
 # Options
 
-Prototype schema documentation is provided [here](https://github.com/TerraFERMA/schema-documentation/blob/master/terraferma_options.md).
+The [glossary](#glossary) above describes some of the key syntax used in [TerraFERMA](#terraferma) and its
+[dependencies](#dependencies).  However, a typical options file can have many more options than those described above.  To help cope with
+this we have described each option within the TerraFERMA [schema](#schema) so that as a user browses the options tree in
+[diamond](#diamond), each available option should be briefly explained in the 'description' frame.  To make this more easily accesible we also
+provide [these descriptions online](https://github.com/TerraFERMA/schema-documentation/blob/master/terraferma_options.md) in an easier to read and reference
+format.
+
+While we have tried to document as much as possible as we have developed TerraFERMA, we recognize that some of these descriptions may be short
+(or non-existant).  Please raise any confusing or missing descriptions as an issue on the [issue
+tracker](https://github.com/terraferma/terraferma/issues) for us to improve.
+
+# Code Structure
 
