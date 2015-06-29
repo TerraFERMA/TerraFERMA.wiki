@@ -4,22 +4,8 @@
 
 - [Manual Installation](#manual-installation)
   - [Ubuntu 14.04](#ubuntu-1404)
-    - [Dependency Installation](#dependency-installation)
-      - [PETSc](#petsc)
-      - [FEniCS](#fenics)
-      - [SPuD](#spud)
-    - [TerraFERMA Installation](#terraferma-installation)
-    - [Final Steps](#final-steps)
-      - [Testing](#testing)
-      - [Environment](#environment)
 - [Scripted Installation](#scripted-installation)
   - [Dorsal](#dorsal)
-    - [Set-Up](#set-up)
-    - [Installation](#installation)
-      - [Troubleshooting](#troubleshooting)
-    - [Final Steps](#final-steps-1)
-      - [Environment](#environment-1)
-      - [Testing](#testing-1)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
