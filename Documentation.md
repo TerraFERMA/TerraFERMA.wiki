@@ -429,6 +429,6 @@ tracker](https://github.com/terraferma/terraferma/issues) for us to improve.
 
 # Code Structure
 
-![TerraFERMA primary class structure](figures/classstructure.png)
+![TerraFERMA primary class structure](figures/classstructure.png "Figure 1. Principal 'bucket' classes of TerraFERMA.  Colors are co-ordinated with Figure 2.")
 
-![TerraFERMA flowchart](figures/flowchart.png)
+![TerraFERMA flowchart](figures/flowchart.png "Figure 2. Flowchart describing the standard runtime configuration of TerraFERMA.  Colors are co-ordinated with the class structure in Figure 1.)
