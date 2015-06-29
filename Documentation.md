@@ -43,13 +43,6 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-[Home](Home)
-
-* [Glossary](#glossary)
-* [Cookbook](#cookbook)
-* [Options](#options)
-* [Code Structure](#code-structure)
-
 TerraFERMA provides a hierarchical options tree and front-end that allows the user to rapidly construct descriptions of multi-physics problems
 using finite elements.  Starting with a blank options file however can be a daunting task.  Here we attempt to give a brief overview
 of the syntax of TerraFERMA by providing a [glossary](#glossary) of key terms.  This can be useful to prepare new users for what

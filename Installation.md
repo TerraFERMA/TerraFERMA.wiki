@@ -23,11 +23,6 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
-[Home](Home)
-
-* [Manual Installation](#manual-installation)
-* [Scripted Installation](#scripted-installation)
-
 [TerraFERMA](http://terraferma.github.io) has numerous dependencies so can be a little daunting to install.  Here we provide
 instructions for installing [manually](#manual-installation) and [using a script](#scripted-installation).
 
