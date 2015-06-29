@@ -274,11 +274,9 @@ needed to run the simulation into it.  Therefore, the suite of tools, objects an
 
 ## Dependencies
 
-TerraFERMA inherits most of its functionality from underlying libraries but adds a
-layer of control and guidance to manage and test multiphysics problems in a reproduceable manner.  As such most of the syntax of TerraFERMA is also inherited with some additional terms describing the
-common interface TerraFERMA imposes.
-
-In the following sections we briefly summarize some of this syntax however some familiarity with the underlying libraries is beneficial.  Extensive
+TerraFERMA inherits most of its functionality from underlying libraries.  As such most of the syntax of TerraFERMA is also inherited with some additional terms describing the
+common interface TerraFERMA imposes.  Here we briefly summarize some of this inherited syntax, however, some familiarity with the
+underlying libraries is always beneficial.  Extensive
 documentation for each of the principal dependencies can be found here:
 
 * [PETSc](https://www.mcs.anl.gov/petsc)
@@ -287,36 +285,86 @@ documentation for each of the principal dependencies can be found here:
 
 ### PETSc
 
-* KSP - Krylov Subspace Methods
+#### KSP
 
-* PC - Preconditioners
+A [*Krylov subspace method*](http://www.mcs.anl.gov/petsc/petsc-current/docs/manualpages/KSP/index.html) for solving linear equations.
+An extensive range of methods are available from PETSc and can be selected under the [iterative method](#iterative_method) for a
+particular [linear solver](#linear_solver) in TerraFERMA.  Generally a KSP is combined with a preconditioning [PC](#pc).
 
-* SNES - Scalable Nonlinear Equations Solvers
+#### PC
 
-* IS
+A [*preconditioner*](http://www.mcs.anl.gov/petsc/petsc-current/docs/manualpages/PC/index.html) to be used in combination with a
+[KSP](#ksp) (or KSP type `none`).  An extensive range of preconditioners is available from PETSc and can be selected under the
+[preconditioner](#preconditioner) for a particular [linear solver](#linear_solver) in TerraFERMA.  Of particular note is the
+`fieldsplit` preconditioner which is useful for solving coupled multi-physics problems and easily described in the hierarchical 
+structure of the TerraFERMA [options](#options) tree.
+
+#### SNES
+
+A [*scalable nonlinear equations solver*](http://www.mcs.anl.gov/petsc/petsc-current/docs/manualpages/SNES/index.html), which uses
+[KSPs](#ksp) to solve linear systems at each nonlinear iteration.  A range of SNES types and options are available from PETSc, some
+of which are exposed in TerraFERMA when using a SNES type [nonlinear solver](#nonlinear_solver).  Generally a line search (`ls`)
+type is used but a reduced space variational inequality (`vi`) is useful for constrained systems.
+
+#### IS
+
+An [*index set*](http://www.mcs.anl.gov/petsc/petsc-current/docs/manualpages/IS/index.html) is used to index into PETSc vectors and
+matrices.  In particular they are used to define arbitrary `fieldsplit` [preconditioners](#preconditioner) and are referenced in
+some of the monitors that are used to debug these structures.
 
 ### FEniCS
 
-* UFL - Unified Form Language
+#### UFL
 
-* FFC - Fast Form Compiler
+The [*unified form language*](http://fenicsproject.org/documentation/ufl/dev/ufl.html) is a component of the [FEniCS
+project](http://fenicsproject.org) that allows the high-level description of variational forms for the finite element discretization
+through a python module.  It is used throughout TerraFERMA to write [forms](#forms) and [functionals](#functionals) and (behind the
+scenes) to describe finite element spaces for [systems](#system), [fields](#field) and [coefficients](#coefficient).
 
-* DOLFIN - 
+#### FFC
 
-* Function - 
+The [*FEniCS form compiler*](http://fenicsproject.org/about/components.html#ffc) is a compiler for variational forms that translates
+[UFL](#ufl) into C++ assembly code.  TerraFERMA uses FFC to generate C++ finite assembly code from the description of the equations in the
+options file.  The TerraFERMA library then links to this code to make application (and options file) specific executables.
 
-* Expression
+#### DOLFIN
 
-* Constant
+[*DOLFIN*](http://fenicsproject.org/about/components.html#dolfin) is the main user interface of FEniCS, additionally providing
+interfaces to important data structures and finite element assembly algorithms.  TerraFERMA uses numerous components of DOLFIN
+including its mesh data format, wrappers around [field](#field) and [coefficient](#coefficient) data structures, boundary condition
+descriptions and assembly algorithms.
 
+#### Function
 
+A *function* is a component of [DOLFIN](#dolfin) that describes a variable on a function space with an associated vector of values at
+the degrees of freedom of that function space.  TerraFERMA uses functions to implement [fields](#field) and
+function [coefficients](#coefficient).
+
+#### Expression
+
+An *expression* is a component of [DOLFIN](#dolfin) that allows a space dependent variable to be described.  It uses an associated 
+finite element to interpolate the values from the degrees of freedom on a cell to arbitrary points within it but does not store a
+vector of these values, instead evaluating them for each cell.  TerraFERMA uses expressions to implement expression
+[coefficients](#coefficient).
+
+#### Constant
+
+A *constant* (in this context) is a special case of a [DOLFIN](#dolfin) [expression](#expression) for space invariant variables,
+which do not require an associated finite element space.  TerraFERMA uses DOLFIN constants to implement constant
+[coefficients](#coefficient).
 
 ### SPuD
 
-* schema
+#### schema
 
-* diamond
+A *schema* is a rules file built on the SPuD base language that defines the options a model takes and the hierarchical relationship between them.  The schema is
+then used to populate the GUI ([diamond](#diamond)) for the model and define valid options input.  TerraFERMA uses a schema to describe its 
+[hierarchical options tree](#options), which includes documentation visible within the GUI.
 
+#### diamond
+
+*Diamond* is a GUI provided by SPuD that is automatically populated with an options tree described in the [schema](#schema).
+TerraFERMA uses diamond as its front end as well as the front end to some of the [additional tools](Additional Tools).
 
 # Cookbook
 
