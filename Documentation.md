@@ -1,3 +1,48 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
+**Contents**
+
+- [Glossary](#glossary)
+  - [TerraFERMA](#terraferma)
+    - [system](#system)
+    - [field](#field)
+    - [coefficient](#coefficient)
+    - [nonlinear_solver](#nonlinear_solver)
+    - [form](#form)
+    - [functional](#functional)
+    - [ufl_symbol](#ufl_symbol)
+    - [linear_solver](#linear_solver)
+    - [iterative_method](#iterative_method)
+    - [preconditioner](#preconditioner)
+    - [diagnostics](#diagnostics)
+    - [statistics](#statistics)
+    - [detectors](#detectors)
+    - [steady_state](#steady_state)
+    - [convergence](#convergence)
+    - [visualization](#visualization)
+    - [buckettools](#buckettools)
+  - [Dependencies](#dependencies)
+    - [PETSc](#petsc)
+      - [KSP](#ksp)
+      - [PC](#pc)
+      - [SNES](#snes)
+      - [IS](#is)
+    - [FEniCS](#fenics)
+      - [UFL](#ufl)
+      - [FFC](#ffc)
+      - [DOLFIN](#dolfin)
+      - [Function](#function)
+      - [Expression](#expression)
+      - [Constant](#constant)
+    - [SPuD](#spud)
+      - [schema](#schema)
+      - [diamond](#diamond)
+- [Cookbook](#cookbook)
+- [Options](#options)
+- [Code Structure](#code-structure)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
 [Home](Home)
 
 * [Glossary](#glossary)
