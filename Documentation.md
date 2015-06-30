@@ -27,7 +27,10 @@
     - [SPuD](#spud)
 - [Cookbook](#cookbook)
 - [Options](#options)
-- [Code Structure](#code-structure)
+- [Code](#code)
+  - [Structure](#structure)
+  - [Flowchart](#flowchart)
+  - [Development](#development)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -36,7 +39,7 @@ using finite elements.  Starting with a blank options file however can be a daun
 of the syntax of TerraFERMA by providing a [glossary](#glossary) of key terms.  This can be useful to prepare new users for what
 they can expect when looking through the various options.  However, the best way to get to grips with TerraFERMA is by working
 through some of the worked examples described in the [cookbook](#cookbook).  A more comprehsive listing and description of all the
-options available is the [provided](#options) before a brief discussion of the overall [code structure](#code-structure), which is
+options available is the [provided](#options) before a brief discussion of the overall [code structure and development](#code), which is
 aimed at any developers or debuggers.
 
 # Glossary
@@ -304,7 +307,7 @@ We generally use [paraview](http://www.paraview.org/) to view the visualization 
 library component](Installation) of TerraFERMA is hierarchical, in a manner reminiscent of the hierarchy of [options](#options)
 presented to the user.  The highest level object in this hierarchy is known as the *bucket*, because we throw all the information
 needed to run the simulation into it.  Therefore, the suite of tools, objects and the library itself has become known as
-*buckettools*.  For more information about the code structure of TerraFERMA (and buckettools) see [below](#code-structure).
+*buckettools*.  For more information about the code structure of TerraFERMA (and buckettools) see [below](#code).
 
 ## Dependencies
 
@@ -428,18 +431,128 @@ While we have tried to document as much as possible as we have developed TerraFE
 (or non-existant).  Please raise any confusing or missing descriptions as an issue on the [issue
 tracker](https://github.com/terraferma/terraferma/issues) for us to improve.
 
-# Code Structure
+# Code
 
-TerraFERMA principally comprises two components, [an installable library and assorted tools](Installation) known as *buckettools*
-and an options specific executable that links to *buckettools* and is used at [runtime](Running TerraFERMA).  
+## Structure
 
-*Buckettools* is the core of TerraFERMA, containing the vast majority of the code, written in C++ and python.  It is designed, in principle, to be a standalone library
+TerraFERMA principally comprises two components, [an installable library and associated tools](Installation) known as *buckettools*
+and an options specific executable that isn't compiled until [runtime](Running TerraFERMA).  
 
-<iframe src="https://raw.githubusercontent.com/TerraFERMA/TerraFERMA/master/cpp/main.cpp"></iframe>
+*Buckettools* is the core of TerraFERMA, containing the vast majority of the code.  It is designed, in
+principle, to be a standalone library.  In particular, we aim not to "steal main."  This means that the non-buckettools code base of TerraFERMA proper is very
+lightweight.  In fact [main.cpp](https://github.com/TerraFERMA/TerraFERMA/blob/master/cpp/main.cpp) consists of only a few lines:
+
+```
+#include "BucketTools.h"
+
+int main(int argc, char* argv[])
+{
+
+  buckettools::init(argc, argv);
+
+  buckettools::SpudBucket bucket;
+  bucket.fill();
+  bucket.run();
+
+  return 0;
+  
+}
+```
+
+demonstrating how most relevant code lies in buckettools (or our principal dependencies).  In principle it should be possible to write a new main 
+that uses buckettools but couples it to another library or model.
+
+The compilable component of buckettools is written in C++ and uses a series of nested classes to mimic the hierarchical options
+presented to the user:
 
 ![TerraFERMA principal class structure](figures/classstructure.png "Figure 1. Principal 'bucket' classes of TerraFERMA.  Colors are co-ordinated with Figure 2.")
 
+At the top of the hierarchy is the [Bucket](https://github.com/TerraFERMA/TerraFERMA/blob/master/buckettools/include/Bucket.h) class, which controls timestepping, checkpointing, global residual monitoring and most
+diagnostic output.  It also contains any number of members of type
+[SystemBucket](https://github.com/TerraFERMA/TerraFERMA/blob/master/buckettools/include/SystemBucket.h) class, which are equivalent to the [system](#system) level in the options
+tree, containing any number of [fields](#field) and [coefficients](#coefficient)
+([FunctionBucket](https://github.com/TerraFERMA/TerraFERMA/blob/master/buckettools/include/FunctionBucket.h) class), [nonlinear
+solvers](#nonlinear_solver) ([SolverBucket](https://github.com/TerraFERMA/TerraFERMA/blob/master/buckettools/include/SolverBucket.h)
+class) and [functionals](#functional)
+([FuntionalBucket](https://github.com/TerraFERMA/TerraFERMA/blob/master/buckettools/include/FunctionalBucket.h) class).
+
+Each member of this hierarchy of C++ classes has a corresponding derived class prefixed with Spud (e.g.
+[SpudBucket](https://github.com/TerraFERMA/TerraFERMA/blob/master/buckettools/include/SpudBucket.h),
+[SpudSystemBucket](https://github.com/TerraFERMA/TerraFERMA/blob/master/buckettools/include/SpudSystemBucket.h)
+etc.).  These populate the base class structures based on the TerraFERMA [schema](#schema) and are kept separate to allow models
+with different schemas to hypothetically reuse the same data structures - envisaging again the possibility of linking buckettools
+with another model or library and controlling both from the same schema.  Such a development strategy would be challenging as large
+amount of what TerraFERMA/buckettools does is parse user options so these derived classes can be quite large in comparison to the
+base classes they populate. 
+
+This hierarchy of C++ classes forms the backbone of the buckettools library however there are a significant number of [other
+classes and subroutines](https://github.com/TerraFERMA/TerraFERMA/tree/master/buckettools/include) that are required in buckettools.
+For example, these include:
+
+* diagnostic output classes like the 
+[statistics](#statistics) file
+([StatisticsFile](https://github.com/TerraFERMA/TerraFERMA/blob/master/buckettools/include/StatisticsFile.h)),
+[steady state](#steady_state) file
+([SteadyStateFile](https://github.com/TerraFERMA/TerraFERMA/blob/master/buckettools/include/SteadyStateFile.h)),
+[detectors](#detectors) file
+([DetectorsFile](https://github.com/TerraFERMA/TerraFERMA/blob/master/buckettools/include/DetectorsFile.h)), etc., which are all derived
+from the base [diagnostics](#diagnostics) file class
+([DiagnosticsFile](https://github.com/TerraFERMA/TerraFERMA/blob/master/buckettools/include/DiagnosticsFile.h))
+
+* [detectors](#detectors) classes to store information about the location and value of detectors like
+[PointDetectors](https://github.com/TerraFERMA/TerraFERMA/blob/master/buckettools/include/PointDetectors.h) and
+[PythonDetectors](https://github.com/TerraFERMA/TerraFERMA/blob/master/buckettools/include/PythonDetectors.h), which are both
+derived from [GenericDetectors](https://github.com/TerraFERMA/TerraFERMA/blob/master/buckettools/include/GenericDetectors.h)
+
+* expressions classes, derived from [DOLFIN expressions](#expression), for initial conditions
+([InitialConditionExpression](https://github.com/TerraFERMA/TerraFERMA/blob/master/buckettools/include/InitialConditionExpression.h)),
+discontinuous expressions over mesh regions
+([RegionsExpression](https://github.com/TerraFERMA/TerraFERMA/blob/master/buckettools/include/RegionsExpression.h)) and
+semi-Lagrangian expressions for looking up the values of [fields](#field) and [coefficients](#coefficient) at the launch point given
+some velocity
+([SemiLagrangianExpression](https://github.com/TerraFERMA/TerraFERMA/blob/master/buckettools/include/SemiLagrangianExpression.h))
+
+The C++ hierarchy is also mimicked in a [python buckettools
+module](https://github.com/TerraFERMA/TerraFERMA/tree/master/buckettools/python/buckettools), which is primarily used for preprocessing the options files,
+calling [ffc](#ffc), and writing some of the autogenerated code.  In addition the module contains some [additional tools](Tools) and
+post-processing modules (for, for instance, parsing the diagnostic output).
+
+## Flowchart
+
+The hierarchical structure of the options tree and code can also be seen in a flowchart describing the series of nested loops
+comprising TerraFERMA:
+
 ![TerraFERMA runtime flowchart](figures/flowchart.png "Figure 2. Flowchart describing the standard runtime configuration of TerraFERMA.  Colors are co-ordinated with the class structure in Figure 1.")
+
+Here the colors correspond to those used in Figure 1 for the different classes of buckettools, roughly delineating which levels each
+corresponds to at runtime.  This is a fairly standard flow diagram for geodynamic models, what we believe makes TerraFERMA more
+unique is the flexibility included in our set-up.
+
+## Development
+
+The development of TerraFERMA (and buckettools) is tied to that of the underlying libraries.  In particular we have found ourselves
+to be particularly dependent on the version of the [DOLFIN](#dolfin) component of FEniCS.  This ends up being obvious in the
+structure of our development branches in the [repository](https://github.com/TerraFERMA/TerraFERMA/branches), which roughly follows
+the tree:
 
 ![TerraFERMA development branch structure](figures/branchstructure.png "Figure 3. Flowchart describing the relationship between
 TerraFERMA's development branches.")
+
+We aim to do the majority of development in a manner consistent with the `master` branch of DOLFIN (although this normally means the
+`master` branch of our fork of DOLFIN, which lags behind the main DOLFIN repository).  This happens in the `dolfin-master` branch of
+TerraFERMA.  If we need to modify DOLFIN to get some new feature of TerraFERMA to work we will set up a branch off `dolfin-master`
+and develop a *feature branch*, corresponding to a similar feature branch in our fork of DOLFIN (or any other dependency or
+component).  We do this to more easily propose self-contained pull requests into the main repositories of our dependencies.
+
+This development and feature branch structure means that our main production branch, `master`, is actually the result of merging
+several feature branches, which may still require active maintenance.  It also means that the `master` branch generally does not have any
+independent code (other than conflict resolutions) in it.  Pull requests of code branched off `master` will therefore be backported
+either into `dolfin-master` or an appropriate feature branch.
+
+It also means that we maintain `tferma-master` branches of the relevant dependencies (see the [installation
+instructions](Installation)).  At the time of writing this is only required for the FEniCS components.  The `tferma-master` branches
+similarly consist of merged feature branches in the dependency of interest, with no independent code (other than conflict
+resolutions).
+
+
+
