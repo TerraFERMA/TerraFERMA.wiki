@@ -45,7 +45,7 @@ aimed at any developers or debuggers.
 # Glossary
 
 TerraFERMA adds a layer of control and guidance to the underlying libraries using a hierarchical options tree.  This is
-comprehensively documented within the front-end GUI, [diamond](#diamond), and also [below](#options).  Here we provide a short glossary of the
+documented within the front-end GUI, [diamond](#diamond), and also [below](#options).  Here we provide a short glossary of the
 key components of [TerraFERMA](#terraferma) and its core [dependencies](#dependencies).
 
 ## TerraFERMA

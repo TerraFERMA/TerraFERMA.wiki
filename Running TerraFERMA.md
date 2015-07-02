@@ -18,7 +18,11 @@ These are options specific so need to be built for each options file.  There are
 [script](#build-script) or through the TerraFERMA [simulation harness](#simulation-harness).
 
 Options files for TerraFERMA have the suffix `.tfml` for *TerraFERMA markup language*, an xml syntax with rules provided by the
-TerraFERMA options [schema](Documentation#schema).  Here we assume a tfml file is already prepared but more information about
+TerraFERMA options [schema](Documentation#schema).  tfml files are opened and edited using [diamond](Documentation#diamond):
+
+    diamond <tfml file name>
+
+Here we assume a tfml file is already prepared but more information about 
 describing problems in TerraFERMA is available in the [documentation](Documentation) section.  In particular, worked examples are
 given in the [cookbook](Documentation#cookbook), with corresponding completed tfml files in the subdirectories of the tutorials`
 folder of the TerraFERMA source:
@@ -174,6 +178,10 @@ Given a shml file corresponding to a tfml file that you want to run, simply type
 
 This will configure, build and run the simulation(s).  To run any of these steps individually use `--configure` or `--build` instead
 of `--run` respectively.  Also, if the shml file contains tests then `--test` can be used.
+
+The simulation harness separates the simulation executable builds and runs into different directories (because there aren't
+necessarily the same number of builds as runs if parameters only affect runtime options, see [tools](Tools#tfsimulationharness)). 
+Output from a run can be found in `<tfml file name>.run/.../run_0` where additional intermediate directories represent levels for any parameters used.
 
 ## Parallel
 
