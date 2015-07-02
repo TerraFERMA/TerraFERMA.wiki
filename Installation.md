@@ -220,7 +220,7 @@ The first four components (UFL, FIAT, Instant and FFC) require only a simple pyt
 
 where the installation path should be modified above.
 
-DOLFIN uses cmake for configuration, which allows out of tree builds:
+DOLFIN uses CMake for configuration, which allows out-of-tree builds:
 
     cd dolfin
     mkdir build
@@ -313,7 +313,7 @@ suitable location:
 
     git clone https://github.com/TerraFERMA/TerraFERMA.git
 
-Like [FEniCS](#fenics), TerraFERMA uses cmake so allows out of tree builds:
+Like [FEniCS](#fenics), TerraFERMA uses CMake so allows out-of-tree builds:
 
     cd TerraFERMA
     mkdir build

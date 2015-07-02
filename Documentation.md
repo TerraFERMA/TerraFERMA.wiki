@@ -232,12 +232,12 @@ Multiple levels of `fieldsplit` may be easily described using the hierarchical o
 Various *diagnostic* outputs are available from simulations run in TerraFERMA.  These include [statistics](#statistics) and
 [detectors](#detectors) files as well as [steady state](#steady_state) and [convergence](#convergence) monitors.  All of these are
 written to custom data files (derived from the output format used by [Fluidity](http://fluidityproject.github.io/)) that can be
-easily interogated in python or quickly plotted (see [additional tools](Additional Tools)).  [Visualization](#visualization) output
+easily interogated in python or quickly plotted (see [additional tools](Tools)).  [Visualization](#visualization) output
 is also available.
 
 All TerraFERMA executables can be run with the command line flags `-v<level>` and `-l`.  `-v` controls the level of verbosity and
 uses the same levels as [DOLFIN](#dolfin) from FEniCS.  A good starting level (and the default in simulations run through our helper
-scripts (see [running TerraFERMA](Running TerraFERMA) and [additional tools](Additional Tools)) is `-vINFO`, which will print
+scripts (see [running TerraFERMA](Running TerraFERMA) and [additional tools](Tools)) is `-vINFO`, which will print
 various information to stdout and stderr about the progress of a simulation.  If also run with `-l` simulations will redirect stdout
 and stderr to `terraferma.log-<process rank>` and `terraferma.err-<process rank>` respectively.  Looking through these log can
 provide additional useful diagnostic debugging output.  In particular some of the monitors available in the [linear
@@ -251,7 +251,7 @@ minimum and maximum of all selected [fields](#field) and [coefficients](#coeffic
 minimum and maximum of their residuals output.  The minimum and maximum are taken as the smallest and largest values of function vectors (fields and
 coefficients of type function) or the smallest and largest values of coefficients (of type expression or constant) evaluated at the
 mesh vertices.   The statistics file is also where all functional values are written by default.  The file is easily parseable and
-plottable (see [additional tools](Additional Tools)).
+plottable (see [additional tools](Tools)).
 
 ### detectors
 
@@ -259,7 +259,7 @@ The *detectors* options enable static point evaluations of selected [fields](#fi
 `/io/detectors` and the resulting locations and values are output to the detectors file (`<output_base_name>.det` where the output base name is
 set under `/io/output_base_name`) at every detectors dump period (`/io/dump_periods/detectors_period` or
 `/io/dump_periods/detectors_period_in_timesteps`).  The detectors file is easily parseable and plottable (see [additional
-tools](Additional Tools)).
+tools](Tools)).
 
 ### steady_state
 
@@ -269,7 +269,7 @@ In addition the change in the [fields](#field) and [functionals](#functional) se
 to the steady state file (`<output_base_name>.steady` where the output base name is
 set under `/io/output_base_name`) at every steady state dump period (`/io/dump_periods/steady_state_period` or
 `/io/dump_periods/steady_state_period_in_timesteps`).  The steady state file is easily parseable and plottable (see [additional
-tools](Additional Tools)).
+tools](Tools)).
 
 ### convergence
 
@@ -279,7 +279,7 @@ outputing them to the [log file](#diagnostics) during each solve.  If a more par
 (`<output_base_name>_....conv` where output base name is set under `/io/output_base_name` and the rest of the file name depends on
 the object being monitored but generally includes the system name and the object name and type) can be activated under monitors to have various
 convergence monitoring norms output to a parseable and plottable file (for more details on how to parse and plot these files see
-[additional tools](Additional Tools)).  Outputting convergence files does carry an additional computational expense so should not
+[additional tools](Tools)).  Outputting convergence files does carry an additional computational expense so should not
 generally be done during production runs.
 
 ### visualization
@@ -401,7 +401,7 @@ then used to populate the GUI ([diamond](#diamond)) for the model and define val
 #### diamond
 
 *Diamond* is a GUI provided by SPuD that is automatically populated with an options tree described in the [schema](#schema).
-TerraFERMA uses diamond as its front end as well as the front end to some of the [additional tools](Additional Tools).
+TerraFERMA uses diamond as its front end as well as the front end to some of the [additional tools](Tools).
 
 # Cookbook
 
