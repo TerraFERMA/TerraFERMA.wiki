@@ -3,9 +3,17 @@
 [Home](Home)
 
 - [tfplot](#tfplot)
+- [tfplot_meshfunctions](#tfplot_meshfunctions)
 - [tfbuild](#tfbuild)
 - [tfsimulationharness](#tfsimulationharness)
+  - [Runs](#runs)
+  - [Parameter Sweeps](#parameter-sweeps)
+  - [Variables and Testing](#variables-and-testing)
+- [updatetfml](#updatetfml)
+- [updateshml](#updateshml)
 - [buckettools python module](#buckettools-python-module)
+  - [parser](#parser)
+  - [vtktools](#vtktools)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
