@@ -9,11 +9,13 @@
   - [Runs](#runs)
   - [Parameter Sweeps](#parameter-sweeps)
   - [Variables and Testing](#variables-and-testing)
+  - [Suites](#suites)
 - [updatetfml](#updatetfml)
 - [updateshml](#updateshml)
 - [buckettools python module](#buckettools-python-module)
   - [parser](#parser)
   - [vtktools](#vtktools)
+  - [gmshtools](#gmshtools)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -238,7 +240,9 @@ All variables (referenced by the names given above) are available here as:
 * a NestedList of values - if a simulation was run over a parameter sweep
 
   A NestedList is a derived python list object that allows users to access the list of values both by index (as in a normal python
-list) and by dictionary of parameter name(s) and value(s).  For example, given three parameters, a, b and c, each with three input
+list) and by dictionary of parameter name(s) and value(s).  
+
+  For example, given three parameters, a, b and c, each with three input
 values pv1, pv2 and pv3 (where p = a, b or c respectively):
 
   > /simulations/simulation/parameter_sweep/parameter::a/values   :   a0, a1, a2
@@ -248,8 +252,9 @@ values pv1, pv2 and pv3 (where p = a, b or c respectively):
   > /simulations/simulation/parameter_sweep/parameter::c/values   :   c0, c1, c2
 
   then we have a 27 simulation parameter sweep, which means that any variable we assign will have 27 possible values, depending on
-the parameter combination it used.  These will be stored in a NestedList list with the same name as the variable in question.  For
-example, given a variable called `var` that gets assigned concatenated strings of the input parameter values:
+the parameter combination it used.  These will be stored in a NestedList list with the same name as the variable in question.  
+
+  For example, given a variable called `var` that gets assigned concatenated strings of the input parameter values:
 
       var[0][0][0]
 
@@ -266,7 +271,7 @@ example, given a variable called `var` that gets assigned concatenated strings o
       'a0b0c0'
 
   The second syntax can be more useful as it doesn't require referencing back to determine the order in which the parameters were
-given.  Order does not matter as, for example, `var[{'c':'c0', 'b':'b0', 'a':'a0'}]` would return the same answer.  
+given.  Indexing order does not matter as, for example, `var[{'c':'c0', 'b':'b0', 'a':'a0'}]` would return the same answer.  
 
   NestedList indexing by dictionary can also be used to access multiple values:
 
@@ -289,7 +294,17 @@ given.  Order does not matter as, for example, `var[{'c':'c0', 'b':'b0', 'a':'a0
       [[['a0b0c0', 'a0b0c1', 'a0b0c2'], ['a0b2c0', 'a0b2c1', 'a0b2c2']],
        [['a1b0c0', 'a1b0c1', 'a1b0c2'], ['a1b2c0', 'a1b2c1', 'a1b2c2']]]
 
-  Parameters unknown to the NestedList will be ignored so `var[{'d':'d1'}]` will return a full NestedList of all 27 possible values.
+  Parameters unknown to the NestedList will be ignored so `var[{'d':'d1'}]` will return a standard list of all 27 possible values:
+
+      [[['a0b0c0', 'a0b0c1', 'a0b0c2'],
+        ['a0b1c0', 'a0b1c1', 'a0b1c2'],
+        ['a0b2c0', 'a0b2c1', 'a0b2c2']],
+       [['a1b0c0', 'a1b0c1', 'a1b0c2'],
+        ['a1b1c0', 'a1b1c1', 'a1b1c2'],
+        ['a1b2c0', 'a1b2c1', 'a1b2c2']],
+       [['a2b0c0', 'a2b0c1', 'a2b0c2'],
+        ['a2b1c0', 'a2b1c1', 'a2b1c2'],
+        ['a2b2c0', 'a2b2c1', 'a2b2c2']]]
 
   The parameters dictionary being used to index into any particular NestedList is available as:
 
@@ -390,7 +405,39 @@ worked examples in the `tutorials` directory of the source.
 
 # updatetfml
 
+`updatetfml` is a simple script for updating tfml files following changes to the TerraFERMA [schema](Documentation#schema).  It is
+invoked on a single file using:
+
+    updatetfml <tfml file name>
+
+If changes are found this will replace the given tfml file, first making a backup at `<tfml file name>.bak`.
+
+Generally running `updatetfml` will be unecessary.  Small changes to the options tree, like adding a new option or removing a
+deprecated one, will be handled when a file is opened in [diamond](Documentation#diamond), with a warning to the user and any
+elements that require input being highlighted in blue.  `updatetfml` only becomes necessary when some tree restructuring has
+happened, such as an option moving to a new location or it being renamed.  In these cases we add rules to `updatetfml` to handle the
+change.
+
+`updatetfml` can also be invoked on a suite of tfml files using:
+
+    updatetfml -r -- *.tfml
+
+which will find all tfml files in the current and lower directories and update them.
+
+Note that `updatetfml` requires the python lxml package.
+
 # updateshml
+
+`updateshml` is similar to [`updatetfml`](#updatetfml) except that it handles changes to the TerraFERMA simulation harness
+[schema](Documentation#schema).  It is invoked using:
+
+    updateshml <shml file name>
+
+for a single shml file, or:
+
+    updateshml -r -- *.shml
+
+to recursively search for and update multiple shml files.
 
 # buckettools python module
 
