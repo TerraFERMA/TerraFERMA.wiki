@@ -92,12 +92,12 @@ Once open the simplest shml file should set the:
 * length - an approximate length of the simulation
 
   This is meant to be a guide to users but is only used by the simulation harness itself if asked to only run simulations of a
-certain length (see the `-l` command line argument below).
+certain length (see the `-l` command line argument [below](#suites)).
 
 * owner - indicate the simulation designer
 
   Again, this is intended as a guide to users who come across the shml and it sonly used by the simulation harness itself if asked
-to filter based on owner (see the `-o` command line argument below).
+to filter based on owner (see the `-o` command line argument [below](#suites)).
 
 * description - a brief description of the simulation the shml file is designed to run
 
@@ -227,14 +227,166 @@ finish_time = stat["ElapsedTime"]["value"][-1]
 ```
 
 Variables assigned in this way are stored, collated and made available in the testing section of the shml file.  This can be found
-be activating the `/tests` element and activating as many `/tests/test` as you want.  All variable names are available here as:
+be activating the `/tests` element and activating as many `/tests/test` as you want (as usual each test requires a name).  
+All variables (referenced by the names given above) are available here as:
 
 * a single value - if only a single simulation was run
 
-* a list of values - if a single simulation was run multiple times (using e.g.
+* a list of values - if a simulation was run multiple times (using e.g.
 `/simulations/simulation/parameter_sweep/number_runs`)
 
-* a nested list of values - if a single simulation was run over a parameter sweep
+* a NestedList of values - if a simulation was run over a parameter sweep
+
+  A NestedList is a derived python list object that allows users to access the list of values both by index (as in a normal python
+list) and by dictionary of parameter name(s) and value(s).  For example, given three parameters, a, b and c, each with three input
+values pv1, pv2 and pv3 (where p = a, b or c respectively):
+
+  > /simulations/simulation/parameter_sweep/parameter::a/values   :   a0, a1, a2
+  >
+  > /simulations/simulation/parameter_sweep/parameter::b/values   :   b0, b1, b2
+  >
+  > /simulations/simulation/parameter_sweep/parameter::c/values   :   c0, c1, c2
+
+  then we have a 27 simulation parameter sweep, which means that any variable we assign will have 27 possible values, depending on
+the parameter combination it used.  These will be stored in a NestedList list with the same name as the variable in question.  For
+example, given a variable called `var` that gets assigned concatenated strings of the input parameter values:
+
+      var[0][0][0]
+
+  would return:
+
+      'a0b0c0'
+
+  However, we can also access this element using a dictionary of parameter names and values such that:
+
+      var[{'a':'a0', 'b':'b0', 'c':'c0'}]
+
+  also returns:
+
+      'a0b0c0'
+
+  The second syntax can be more useful as it doesn't require referencing back to determine the order in which the parameters were
+given.  Order does not matter as, for example, `var[{'c':'c0', 'b':'b0', 'a':'a0'}]` would return the same answer.  
+
+  NestedList indexing by dictionary can also be used to access multiple values:
+
+      var[{'a':'a0', 'b':'b0', 'c':['c0', 'c1', 'c2']}]
+
+  which, in this case, is the equivalent of:
+
+      var[{'a':'a0', 'b':'b0'}]
+
+  and returns a list:
+
+      ['a0b0c0', 'a0b0c1', 'a0b0c2']
+
+  Similarly:
+
+      var[{'a':['a0', 'a1'], 'b':['b0', 'b2'], 'c':['c0', 'c1', 'c2']}]
+
+  returns:
+
+      [[['a0b0c0', 'a0b0c1', 'a0b0c2'], ['a0b2c0', 'a0b2c1', 'a0b2c2']],
+       [['a1b0c0', 'a1b0c1', 'a1b0c2'], ['a1b2c0', 'a1b2c1', 'a1b2c2']]]
+
+  Parameters unknown to the NestedList will be ignored so `var[{'d':'d1'}]` will return a full NestedList of all 27 possible values.
+
+  The parameters dictionary being used to index into any particular NestedList is available as:
+
+      var.parameters
+
+  which, in this case, returns:
+
+      {'a': ['a0', 'a1', 'a2'], 'b': ['b0', 'b1', 'b2'], 'c': ['c0', 'c1', 'c2']}
+
+  Again, this is useful to iterate over values (or sub-sets of values) within a test without manually referring back to the
+parameters set.
+
+* a NestedList of lists of values - if a simulation was run multiple times (using e.g.
+`/simulations/simulation/parameter_sweep/number_runs`) over a parameter sweep
+
+  The NestedList in this case is identical to that described above but at the lowest level a standard python list is returned containing the
+values of the variable for each run.
+
+Tests can be used to compare multiple runs; for example to test for convergence or generate post-processing output.  If assert
+statements are included then any test returning an AssertionError will be flagged as failing and reported to screen.  This
+functionality is widely used in the [testing and benchmarking](Tests) suites.
+
+To make the simulation harness evaluate variables and run the tests it is necessary to invoke it as:
+
+    tfsimulationharness --test <shml file name>
+
+This will configure, build (when necessary) and run the simulations described in the shml file before testing the output.  If the
+output is already available and you don't want the simulations to rerun then use `--just-test` instead of `--test`.
+
+## Suites
+
+So far we have discussed setting up a single shml file however the simulation harness is capable of searching for, building, running
+and testing multiple simulations (in a single or multiple shml files) simultaneously.  For example:
+
+    tfsimulationharness --test -r -- *.shml
+
+will recursively find all shml files in the the current or lower directories and run and test them.  The shml files that are run can
+be filtered based on length, `-l` (short, medium, long or special), owner, `-o`, parallelism, `-p` (serial, parallel, any), or tag,
+`-t` (to include tags) or `-e` (to exclude tags).
+
+Multiple simulations can be run side by side by using the `-n` command line argument.  Note that this does not limit the number of
+processes used as any parallel simulations found will still be run (and only count towards a single simulation count).
+
+A full description of all the command line options is available using the `-h` option:
+```
+usage: tfsimulationharness [-h] [-n NTHREADS] [-r [depth]]
+                           [-l length [length ...]] [-p parallelism]
+                           [-o ownerid [ownerid ...]] [-t tag [tag ...]]
+                           [-e tag [tag ...]] [--generate] [--configure]
+                           [--build] [--run] [--test] [--just-test]
+                           [--just-list] [--list-input] [--clean] [-f]
+                           filename [filename ...]
+
+Run simulations and manipulate the output data.
+
+positional arguments:
+  filename              specify filename(s)
+
+optional arguments:
+  -h, --help            show this help message and exit
+  -n NTHREADS, --nthreads NTHREADS
+                        number of threads
+  -r [depth], --recursive [depth]
+                        recursively search the directory tree for files (if no
+                        depth is specified full recursion will be used)
+  -l length [length ...], --length length [length ...]
+                        length(s) of problem (if unspecified will run all
+                        lengths)
+  -p parallelism, --parallelism parallelism
+                        parallelism of problem: options are serial, parallel
+                        or any (default=any)
+  -o ownerid [ownerid ...], --owner ownerid [ownerid ...]
+                        run only tests that have specific owner ids (if
+                        unspecified will include all owners)
+  -t tag [tag ...], --tags tag [tag ...]
+                        run only tests that have specific tags (if unspecified
+                        will run all tags)
+  -e tag [tag ...], --exclude tag [tag ...]
+                        run only tests that do not have specific tags (takes
+                        precedence over -t, if unspecified will not exclude
+                        any tags)
+  --generate            generate the simulation directories and input
+  --configure           configure the simulations
+  --build               build the simulations
+  --run                 run the simulations
+  --test                test the simulations
+  --just-test           only test the current output of the simulations (do
+                        not rerun)
+  --just-list           only list the simulations
+  --list-input          list the input to the simulations
+  --clean               removes the run (and build) directories from previous
+                        simulation runs
+  -f, --force           force rebuild(s)
+```
+
+For examples of completed shml files see the [tests and benchmarks](Tests).  There are also worked examples of using shml files in the [cookbook](#Documentation#cookbook) with corresponding
+worked examples in the `tutorials` directory of the source.
 
 # updatetfml
 
@@ -245,4 +397,6 @@ be activating the `/tests` element and activating as many `/tests/test` as you w
 ## parser
 
 ## vtktools
+
+## gmshtools
 
