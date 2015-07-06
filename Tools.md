@@ -13,9 +13,8 @@
 - [updatetfml](#updatetfml)
 - [updateshml](#updateshml)
 - [buckettools python module](#buckettools-python-module)
-  - [parser](#parser)
+  - [statfile parser](#statfile-parser)
   - [vtktools](#vtktools)
-  - [gmshtools](#gmshtools)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
