@@ -37,8 +37,8 @@ The appropriate authority within the university needs to provide a letter contai
 
 > CONSENT TO COPYRIGHT LICENSING UNDER THE LGPL
 > 
-> On behalf of name of <commercialisation organisation> I hereby give my
-> consent to the redistribution and/or modification of <name of university>
+> On behalf of &lt;name commercialisation organisation&gt; I hereby give my
+> consent to the redistribution and/or modification of &lt;name of institution&gt;
 > contributions to TerraFERMA under the terms of the GNU Lesser
 > General Public License as published by the Free Software Foundation;
 > either version 3 of the License, or (at each distributor's option)
