@@ -441,9 +441,91 @@ to recursively search for and update multiple shml files.
 
 # buckettools python module
 
-## parser
+The buckettools python module contains various python tools.  These include preprocessing classes that generate
+[UFL](Documentation#ufl) and C++ code that is later compiled and linked to TerraFERMA executables.  Here, however, we focus on a few
+tools used for postprocessing and interacting with TerraFERMA output.
+
+## statfile parser
+
+The statfile parser provides a way of accessing data in diagnostic files from TerraFERMA in a python shell.  
+It is compatible with [statistics](Documentation#statistics) (`.stat`), [steady state](Documentation#steady_state) (`.steady`), 
+[detectors](Documentation#detectors) (`.det`) and [convergence](Documenntation#convergence) (`.conv`) files.  Loading any of these
+files using the parser will return a nested tree of python dictionaries, at the base of which lies the values for the particular
+diagnostic.
+
+For example, a statistics file may be loaded using:
+```
+from buckettools.statfile import parser
+stat = parser("<output base name>.stat")
+```
+The `stat` object returned by this command is a dictionary so, for example:
+
+    stat.keys()
+
+will return a list of available keys.  These will include special values for the elapsed time (`ElapsedTime`), the wall time
+(`ElapsedWallTime`), the timestep size (`dt`) and the timestep number (`timestep`).  An array containing the values of any of these
+special fields can be accessed using:
+
+    stat["<statistic name>"]["value"]
+
+If any [fields](Documentation#field), [coefficients](Documentation#coefficient) or [functionals](Documentation#functional) were
+included in the statistics file their statistics will also be available, indexed by [system](Documentation#system) name.  So, for
+example:
+
+    stat["<system name>"]["<field or coefficient name>"]["max"]
+
+will return the maximum value of a given field or coefficient in a given system.  Similarly:
+
+    stat["<system name>"]["<functional name>"]["functional_value"]
+
+will return the value of given function in a given system.
+
+Statistics that are constant for the simulation are accessible as a separate dictionary using:
+
+    stat.constants
+
+which returns information like the compile time, the simulation start time, the TerraFERMA version number and the host name.
+
+All diagnostic files can be interrogated in this way with a similar hierarchy of nested dictionaries representing data from
+different systems, fields, coefficients and functionals.  Once the data array is reached, vector fields and coefficients are indexed by dimension first and output
+line second.  Similarly, tensor fields and coefficients are indexed by dimension first (row priority ordering) and output line
+second.  Arrays of detectors are grouped together (so higher rank fields and coefficients are split up over dimension), again with
+array entry indexed first then output line second.
+
+In combination with, for example, python's matplotlib module the statfile parser can be used to produce better plots than are
+available with [`tfplot`](#tfplot).
+
+The statfile parser is used in most [tests and benchmarks](Tests).
+
+**Acknowledgement:** the statfile parser is modified from [Fluidity](http://fluidityproject.github.io).
 
 ## vtktools
 
-## gmshtools
+`vtktools` is a small python module that wraps several useful python vtk commands to more easily perform certain common operations.
+It reads in `.vtu` and `.pvtu` files (not the `.pvd` wrappers):
+```
+from buckettools import vtktools
+vtu = vtktools.vtu("<output base name><dump number>.[p]vtu")
+```
+where the returned `vtu` object is a python class that contains several useful commands.
+
+For example:
+
+* `vtu.GetFieldNames()`
+
+  will return the names of all fields and coefficients in the vtu file
+
+* `vtu.GetField("<system name>::<field or coefficient name>")`
+
+  will return an array containing the values of the given field or coefficient at the vtu grid points
+
+* `vtu.GetLocations()`
+
+  will return the locations of the vtu grid points
+
+* ...
+
+`vtktools` is used in several [tests and benchmarks](Tests).
+
+**Acknowledgement:** vtktools was copied from [Fluidity](http://fluidityproject.github.io).
 
