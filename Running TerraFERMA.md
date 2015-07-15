@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-[Home](Home)
+[TerraFERMA Home](http://terraferma.github.io) | [Wiki Home](Home)
 
 - [Manual Builds](#manual-builds)
   - [Parallel](#parallel)
@@ -168,7 +168,7 @@ with relevant parameters passed to the dependency.  Required input can also be a
 then be automatically copied along with any dependency output to the run directory of the simulation.
 
 For more details of how to use the simulation harness please see the [additional tools](Tools) section.  Here we will assume that a
-valid shml file is available.  We use shml files for all our [tests](Tests) and an increasing number of our benchmarks so an example
+valid shml file is available.  We use shml files for all our [tests](Testing) and an increasing number of our benchmarks so an example
 should not be far away.  There are also examples of using shml files in the [cookbook](#Documentation#cookbook) with corresponding
 worked examples in the `tutorials` directory of the source.
 

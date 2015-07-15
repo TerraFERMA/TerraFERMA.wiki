@@ -1,6 +1,6 @@
 <!-- START doctoc generated TOC please keep comment here to allow auto update -->
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
-[Home](Home)
+[TerraFERMA Home](http://terraferma.github.io) | [Wiki Home](Home)
 
 - [tfplot](#tfplot)
 - [tfplot_meshfunctions](#tfplot_meshfunctions)
@@ -324,7 +324,7 @@ values of the variable for each run.
 
 Tests can be used to compare multiple runs; for example to test for convergence or generate post-processing output.  If assert
 statements are included then any test returning an AssertionError will be flagged as failing and reported to screen.  This
-functionality is widely used in the [testing and benchmarking](Tests) suites.
+functionality is widely used in the [testing and benchmarking](Testing) suites.
 
 To make the simulation harness evaluate variables and run the tests it is necessary to invoke it as:
 
@@ -399,7 +399,7 @@ optional arguments:
   -f, --force           force rebuild(s)
 ```
 
-For examples of completed shml files see the [tests and benchmarks](Tests).  There are also worked examples of using shml files in the [cookbook](#Documentation#cookbook) with corresponding
+For examples of completed shml files see the [tests and benchmarks](Testing).  There are also worked examples of using shml files in the [cookbook](#Documentation#cookbook) with corresponding
 worked examples in the `tutorials` directory of the source.
 
 # updatetfml
@@ -494,7 +494,7 @@ array entry indexed first then output line second.
 In combination with, for example, python's matplotlib module the statfile parser can be used to produce better plots than are
 available with [`tfplot`](#tfplot).
 
-The statfile parser is used in most [tests and benchmarks](Tests).
+The statfile parser is used in most [tests and benchmarks](Testing).
 
 **Acknowledgement:** the statfile parser is modified from [Fluidity](http://fluidityproject.github.io).
 
@@ -524,7 +524,7 @@ For example:
 
 * ...
 
-`vtktools` is used in several [tests and benchmarks](Tests).
+`vtktools` is used in several [tests and benchmarks](Testing).
 
 **Acknowledgement:** vtktools was copied from [Fluidity](http://fluidityproject.github.io).
 
