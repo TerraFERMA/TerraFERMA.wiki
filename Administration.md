@@ -6,7 +6,6 @@
   - [New Virtual Machines](#new-virtual-machines)
     - [Initial Setup](#initial-setup)
     - [Creating a Virtual Machine](#creating-a-virtual-machine)
-  - [ Id    Name                           State](#id----name---------------------------state)
   - [New Buildslaves](#new-buildslaves)
   - [New Builders](#new-builders)
     - [Dorsal](#dorsal)
@@ -138,17 +137,17 @@ and listing them:
 
 which will produce output like:
 
-```
- Id    Name                           State
-----------------------------------------------------
- 29    centos5.10_64bit               running
- -     centos6.2_64bit                shut off
- -     centos6.5_64bit                shut off
- -     ubuntu12.04_32bit              shut off
- -     ubuntu12.04_64bit              shut off
- -     ubuntu13.10_64bit              shut off
- -     ubuntu14.04_64bit              shut off
-```
+> ```
+>  Id    Name                           State
+> ----------------------------------------------------
+>  29    centos5.10_64bit               running
+>  -     centos6.2_64bit                shut off
+>  -     centos6.5_64bit                shut off
+>  -     ubuntu12.04_32bit              shut off
+>  -     ubuntu12.04_64bit              shut off
+>  -     ubuntu13.10_64bit              shut off
+>  -     ubuntu14.04_64bit              shut off
+> ```
 
 Start the new virtual machine:
 
