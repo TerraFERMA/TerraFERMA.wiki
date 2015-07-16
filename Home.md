@@ -1,3 +1,5 @@
+[TerraFERMA Home](http://terraferma.github.io)
+
 Welcome to the wiki for [TerraFERMA](http://terraferma.github.io), the *Transparent Finite Element Rapid Model Assembler*!
 
 TerraFERMA is a software system for the  rapid and reproducible construction and exploration of  coupled  multi-physics models.  It
@@ -11,9 +13,10 @@ TerraFERMA inherits most of its functionality from the underlying libraries but 
 Please use the links below to browse the wiki:
 * [Installation](Installation)
 * [Supported Platforms](Supported Platforms)
+* [Testing](Testing)
 * [Running TerraFERMA](Running TerraFERMA)
 * [Documentation](Documentation)
 * [Additional Tools](Tools)
 * [Administration](Administration)
-* [License](License)
+* [Contributing](Contributing)
 
