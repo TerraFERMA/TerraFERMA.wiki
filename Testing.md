@@ -53,27 +53,108 @@ Subsets of these are built, run and/or tested by the [TerraFERMA buildbot](http:
 harness](Tools#tfsimulationharness) that uses its own options file system (`.shml`) to describe and (optionally) test TerraFERMA
 simulations.
 
-In the directory/repository or choice it is possible to run all simulations using the command:
+In the directory/repository or choice it is possible to run simulations that have an `.shml` file using the command:
 
-    tfsimulationharness -l short --test -r -- *.shml
+    tfsimulationharness --test -r -- '*.shml'
 
-but note that, even only selecting the `short` tests above, this will likely take a long time so it is normally best to select some
-subset of the `.shml` files to test.  The exception to this is in the `tests` directory where we encourage users to run all the
-short tests to ensure installation has been successfull.  A short cut command has been provided for this so that it can be done
-directly from the [out-of-tree build](Installation):
+but note that, even only selecting the short tests (by using the `-l short` option), this will likely take a very long time so it is normally best to select some
+subset of the `.shml` files to test.  An individual test can be run using:
 
-    make test 
-
-which will copy the test input into the build directory and run the short tests.  If installing using [Dorsal](Installation#dorsal)
-use:
-
-    run_tftests
-
-to get the same functionality in the Dorsal main directory.
+    tfsimulationharness --test <shml file name>
 
 # Tests
 
+The [`tests`](https://github.com/TerraFERMA/TerraFERMA/tree/master/tests) directory of the TerraFERMA repository contains the main
+testing suite.  Each subdirectory contains at least one `.tfml` TerraFERMA input file and one `.shml` [simulation
+harness](Tools#tfsimulationharness) input file (plus any additional required input files, e.g. meshes).  The former describes the problem and is used to
+build and run TerraFERMA, the latter describes the test and is used to run the simulation harness.
+
+To minimize the runtime of the tests, they tend to be quite simple numerical verification tests including:
+
+* very simple tests that just project from different coefficient types to fields (e.g. `projection_*`)
+* convergence tests using the method of manufactured solutions for different equations
+  * Poisson's equation with different boundary conditions, null-spaces and discretizations (e.g. `mms_poisson*`)
+  * Stoke's equations with different discretizations (e.g. `mms_stokes*`)
+  * steady state advection-diffusion equation (e.g. `mms_advdiff_excludemass`)
+  * nonlinear Poisson's equation with different nonlinear solvers (e.g. `mms_nonlinear_coupled_poisson`)
+* additional tests of specific pieces of functionality
+  * adaptive timestepping (e.g. `*adaptive_dt_1d`)
+  * semi-Lagrangian advection (e.g. `semilagrangian`)
+  * expression assignment by region (e.g. `region_ids`)
+  * "variational inequality" bounded nonlinear solvers (e.g. `dg_advection_1d_vi`)
+
+In addition to these tests of TerraFERMA itself the `diamond_validation` test checks that all the test and tutorial (see
+[below](#tutorials) input files are valid against the current [schemas](Documentation#schema).
+
+Tests are run regularly by every [TerraFERMA](http://sreabhan.ldeo.columbia.edu:8010/waterfall?category=tferma) and
+[Dorsal](http://sreabhan.ldeo.columbia.edu:8010/waterfall?category=dorsal) [buildbot](http://sreabhan.ldeo.columbia.edu:8010) builder and on
+Ubuntu after every commit to the [`master`](http://sreabhan.ldeo.columbia.edu:8010/waterfall?show=TerraFERMA-tferma_tferma_master)
+and [`dolfin-master`](http://sreabhan.ldeo.columbia.edu:8010/waterfall?show=TerraFERMA-tferma_tferma_dolfinmaster) branches.  
+
+Users are encouraged to run the short tests after [installation](Installation) to verify a successful build.  This can be done directly in
+the `tests` directory using the [simulation harness](Tools#tfsimulationharness):
+
+    tfsimulationharness -l short --test -r -- '*.shml'
+
+or in the [build directory](Installation#manual-installation) using:
+
+    make test
+
+or in a [Dorsal directory](Installation#dorsal) using:
+
+    run_tftests
+
+As this can still take some time the first two can be sped up by running tests over multiple processes:
+
+    tfsimulationharness -l short -n <number of processes> --test -r -- '*.shml'
+
+or, in the build directory:
+
+    THREADS=<number of processes> make test
+
+Note that these may use more than the specified number of processes due to tests individual tests running in parallel.
+
 # Benchmarks
 
+We have performed an extensive range of geodynamic benchmarks using TerraFERMA.  The input files for these are maintained in their
+own [repository](https://github.com/TerraFERMA/benchmarks) and (unlike the [test](#tests) suite above) only work with the `master` branch
+of TerraFERMA.  To get the repository, simply clone it to a suitable location:
+
+    git clone https://github.com/TerraFERMA/benchmarks.git
+
+The benchmarks considered include:
+* incompressible two-dimensional convection (Blankenbach et al., 1989, [doi:10.1111/j.1365-246X.1989.tb05511.x](http://dx.doi.org/10.1111/j.1365-246X.1989.tb05511.x))
+* incompressible laminar plumes (Vatteville et al., 2009, [doi:10.1029/2009GC002739](http://dx.doi.org/10.1029/2009GC002739))
+* compressible two-dimensional convection (King et al., 2010, [doi:10.1111/j.1365-246X.2009.04413.x](http://dx.doi.org/10.1111/j.1365-246X.2009.04413.x))
+* idealized kinematic subduction (van Keken et al., 2008, [doi:10.1016/j.pepi.2008.04.015](http://dx.doi.org/10.1016/j.pepi.2008.04.015))
+* lineaized free-surface flows (Kramer et al., 2012, [doi:10.1016/j.pepi.2012.01.001](http://dx.doi.org/10.1016/j.pepi.2012.01.001))
+* magmatic solitary waves (Simpson and Spiegelman, 2011, [doi:10.1007/s10915-011-9461-y](http://dx.doi.org/10.1007/s10915-011-9461-y))
+
+The full benchmarks as described in the above publications can take a long time to run to completion (e.g. if they run a
+time-dependent simulation that must reach steady state).  We therefore provide a brief
+overview of each benchmark and the results obtained from a full run in the `descriptions` folder.  The latest compiled version of
+this is available on [figshare](http://figshare.com):
+
+* TerraFERMA benchmark descriptions (prototype version) [doi:10.6084/m9.figshare.1486477](http://dx.doi.org/10.6084/m9.figshare.1486477)
+
+Shorter version of the benchmarks where we, for example, jump to a steady state solution directly rather than time-stepping towards
+it, are also available.  See:
+
+    tfsimulationharness -l short --just-list -r -- '*.shml'
+
+Some of these are run regularly on [buildbot](http://sreabhan.ldeo.columiba.edu:8010).  For example:
+
+* Blankenbach et al., 1989 - [buildbot](http://sreabhan.ldeo.columbia.edu:8010/waterfall?show=Benchmarks-tferma_benchmarks_master-blankenbach)
+* Simpson and Spiegelman, 2011 - [buildbot](http://sreabhan.ldeo.columbia.edu:8010/waterfall?show=Benchmarks-tferma_benchmarks_master-simpson)
+
+Additionally, all benchmark input files are build tested by the [buildbot](http://sreabhan.ldeo.columbia.edu:8010/waterfall?category=benchmarks) on all platforms.
+
 # Tutorials
+
+The [`tutorials`](https://github.com/TerraFERMA/TerraFERMA/tree/master/tutorials) directory of the TerraFERMA directory contains
+example input files referenced by the [cookbook](Documentation#cookbook) and the source files for the cookbook itself (in the
+`manual` directory).
+
+While the tutorials are not verification tests themselves they are build tested on Ubuntu by the buildbot after every commit.  In
+addition some are run and regression tested.  This ensures that they stay up to date.
 

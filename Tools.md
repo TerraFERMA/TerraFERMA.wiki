@@ -338,7 +338,7 @@ output is already available and you don't want the simulations to rerun then use
 So far we have discussed setting up a single shml file however the simulation harness is capable of searching for, building, running
 and testing multiple simulations (in a single or multiple shml files) simultaneously.  For example:
 
-    tfsimulationharness --test -r -- *.shml
+    tfsimulationharness --test -r -- '*.shml'
 
 will recursively find all shml files in the the current or lower directories and run and test them.  The shml files that are run can
 be filtered based on length, `-l` (short, medium, long or special), owner, `-o`, parallelism, `-p` (serial, parallel, any), or tag,
@@ -419,7 +419,7 @@ change.
 
 `updatetfml` can also be invoked on a suite of tfml files using:
 
-    updatetfml -r -- *.tfml
+    updatetfml -r -- '*.tfml'
 
 which will find all tfml files in the current and lower directories and update them.
 
@@ -434,7 +434,7 @@ Note that `updatetfml` requires the python lxml package.
 
 for a single shml file, or:
 
-    updateshml -r -- *.shml
+    updateshml -r -- '*.shml'
 
 to recursively search for and update multiple shml files.
 

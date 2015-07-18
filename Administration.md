@@ -31,7 +31,7 @@ For TerraFERMA the buildmaster is run on a
 desktop computer called `sreabhan`, which also provides the buildbot web interface at
 [http://sreabhan.ldeo.columbia.edu:8010](http://sreabhan.ldeo.columbia.edu:8010).  The buildmaster is run from the `buildbot`
 account on `sreabhan`.  All configuration files for this account are backuped in the [buildbot-home
-repository](https://bitbucket.org/tferma/buildbot-home).  In addition we maintain accounts for the buildbot on github and bitbucket
+repository](https://github.com/TerraFERMA/buildbot-home).  In addition we maintain accounts for the buildbot on github and bitbucket
 under the username `ldeobuildbot`.
 
 Any machine (including [virtual machines](#new-virtual-machines)) can be configured to be a buildslave.  These are generally
@@ -357,7 +357,7 @@ from the various names (e.g.
 # Environment Modules
 
 Environment modules are very useful for running TerraFERMA as it depends on numerous environment variables.  To ease this we have a
-[environment-modules repository](https://bitbucket.org/tferma/environment-modules) that contains examples of commonly used
+[environment-modules repository](https://github.com/TerraFERMA/environment-modules) that contains examples of commonly used
 environment modules on our systems.  Below we provide our typical usage instructions of these modules on Ubuntu machines.
 
 Install the environment-modules package:
@@ -397,7 +397,7 @@ sudo mkdir -p /usr/local/share/environment-modules
 cd /usr/local/share
 sudo chgrp adm environment-modules
 sudo chmod g+w environment-modules
-git clone git@bitbucket.org:tferma/environment-modules.git
+git clone git@github.com:TerraFERMA/environment-modules.git
 ```
 
 Modules should now be available on next login.
