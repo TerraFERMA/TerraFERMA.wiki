@@ -10,7 +10,11 @@
 
 # Improvements
 
+ * allow the use of [PETSc TS](http://www.mcs.anl.gov/petsc/petsc-current/docs/manualpages/TS/) for timestepping - [issue](../../issues/1)
+
 # New Features
 
 # Parallel
 
+ * semi-Lagrangian does not work in parallel
+ * 
