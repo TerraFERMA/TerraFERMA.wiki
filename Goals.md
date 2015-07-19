@@ -8,13 +8,20 @@
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
+Our development goals for [TerraFERMA](http://terraferma.github.io) include...
+
 # Improvements
 
- * allow the use of [PETSc TS](http://www.mcs.anl.gov/petsc/petsc-current/docs/manualpages/TS/) for timestepping - [issue](../../TerraFERMA/issues/1)
+ * improve the way we generate the code linking TerraFERMA to the output of the FFC - [issue](../../TerraFERMA/issues/6)
+ * improve initial condition assignment for non-Lagrange functions - [issue](../../TerraFERMA/issues/7)
 
 # New Features
 
+ * allowing the use of [PETSc TS](http://www.mcs.anl.gov/petsc/petsc-current/docs/manualpages/TS/) for timestepping - [issue](../../TerraFERMA/issues/1)
+ * adding Lagrangian meshes
+ * using adaptive meshes - some functionality for this is already available in DOLFIN
+
 # Parallel
 
- * semi-Lagrangian does not work in parallel
- * 
+ * making semi-Lagrangian expressions work in parallel - [issue](../../TerraFERMA/issues/2)
+
