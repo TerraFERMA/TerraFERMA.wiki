@@ -18,5 +18,5 @@ You can subscribe to our mailing list [here](https://lists.columbia.edu/mailman/
 
 # Archive
 
-The archive for our mailing is list can be found [here](https://lists.columbia.edu/pipermail/terraferma/).
+The archive for our mailing list can be found [here](https://lists.columbia.edu/pipermail/terraferma/).
 
