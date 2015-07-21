@@ -18,6 +18,7 @@ Please use the links below to browse the wiki:
 * [Documentation](Documentation)
 * [Additional Tools](Tools)
 * [Administration](Administration)
+* [Development Goals](Goals)
 * [Contributing](Contributing)
 * [Contact](Contact)
 
