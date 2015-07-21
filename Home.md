@@ -19,4 +19,6 @@ Please use the links below to browse the wiki:
 * [Additional Tools](Tools)
 * [Administration](Administration)
 * [Contributing](Contributing)
+* [Contact](Contact)
+
 
