@@ -16,6 +16,6 @@ Our list of support platforms currently includes (with links to the relevant bui
 | Linux | [CentOS 6.6](http://wiki.centos.org/Manuals/ReleaseNotes/CentOS6.6) | [![(unknown status)](http://sreabhan.ldeo.columbia.edu:8010/png?builder=Dorsal-tferma_dorsal_tfermamaster-centos6.6_64bit "last build status")](http://sreabhan.ldeo.columbia.edu:8010/waterfall?show=Dorsal-tferma_dorsal_tfermamaster-centos6.6_64bit) | [![(unknown status)](http://sreabhan.ldeo.columbia.edu:8010/png?builder=Benchmarks-tferma_benchmarks_master-centos6.6_64bit-testdorsal "last build status")](http://sreabhan.ldeo.columbia.edu:8010/waterfall?show=Benchmarks-tferma_benchmarks_master-centos6.6_64bit-testdorsal) |
 | Mac   | [OS X 10.7](http://store.apple.com/us/product/D6106Z/A/os-x-lion) | [![(unknown status)](http://sreabhan.ldeo.columbia.edu:8010/png?builder=Dorsal-tferma_dorsal_tfermamaster-mingus "last build status")](http://sreabhan.ldeo.columbia.edu:8010/waterfall?show=Dorsal-tferma_dorsal_tfermamaster-mingus) |  [![(unknown status)](http://sreabhan.ldeo.columbia.edu:8010/png?builder=Benchmarks-tferma_benchmarks_master-mingus-testdorsal "last build status")](http://sreabhan.ldeo.columbia.edu:8010/waterfall?show=Benchmarks-tferma_benchmarks_master-mingus-testdorsal) |
 
-Note that the Mac OS X 10.7 builder is run on a laptop so frequently shows failures do to unexpected termination of the installation and testing process.
+Note that the Mac OS X 10.7 builder is run on a laptop so frequently shows failures due to unexpected termination of the installation and testing process.
 
 
