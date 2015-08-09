@@ -409,7 +409,7 @@ The best way to understand TerraFERMA is to try using it.  Please [download and 
 then try some worked examples from the cookbook.  This is available (and citeable) through
 [figshare](http://figshare.com):
 
-* TerraFERMA cookbook (prototype version) [doi:10.6084/m9.figshare.1466786](http://dx.doi.org/10.6084/m9.figshare.1466786)
+* TerraFERMA cookbook (version 1.0) [doi:10.6084/m9.figshare.1466786](http://dx.doi.org/10.6084/m9.figshare.1466786)
 
 and in the `tutorials` directory of the source code:
 
