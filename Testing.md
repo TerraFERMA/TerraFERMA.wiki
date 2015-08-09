@@ -135,7 +135,7 @@ time-dependent simulation that must reach steady state).  We therefore provide a
 overview of each benchmark and the results obtained from a full run in the `descriptions` folder.  The latest compiled version of
 this is available on [figshare](http://figshare.com):
 
-* TerraFERMA benchmark descriptions (prototype version) [doi:10.6084/m9.figshare.1486477](http://dx.doi.org/10.6084/m9.figshare.1486477)
+* TerraFERMA benchmark descriptions (TerraFERMA version 1.0) [doi:10.6084/m9.figshare.1486477](http://dx.doi.org/10.6084/m9.figshare.1486477)
 
 Shorter version of the benchmarks where we, for example, jump to a steady state solution directly rather than time-stepping towards
 it, are also available.  See:
