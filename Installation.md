@@ -342,7 +342,7 @@ Before using TerraFERMA you need to set some additional environment variables:
 Once installed and the environment is set correctly, we recommend running the TerraFERMA test suite to confirm that everything has
 been configured correctly.  To do this, in the build directory simply run:
 
-    make test
+    make run_shorttests
 
 This builds, runs and interrogates a series of short tests, mainly consisting of manufactured solution convergence tests and other
 simple (but fundamental) problems.  This may take some time however at the end the number of passes and failures will be reported

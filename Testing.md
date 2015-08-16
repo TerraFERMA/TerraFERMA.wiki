@@ -98,7 +98,7 @@ the `tests` directory using the [simulation harness](Tools#tfsimulationharness):
 
 or in the [build directory](Installation#manual-installation) using:
 
-    make test
+    make run_shorttests
 
 or in a [Dorsal directory](Installation#dorsal) using:
 
@@ -110,7 +110,7 @@ As this can still take some time the first two can be sped up by running tests o
 
 or, in the build directory:
 
-    THREADS=<number of processes> make test
+    THREADS=<number of processes> make run_shorttests
 
 Note that these may use more than the specified number of processes due to tests individual tests running in parallel.
 
