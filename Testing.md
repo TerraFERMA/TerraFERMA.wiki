@@ -135,7 +135,7 @@ time-dependent simulation that must reach steady state).  We therefore provide a
 overview of each benchmark and the results obtained from a full run in the `descriptions` folder.  The latest compiled version of
 this is available on [figshare](http://figshare.com):
 
-* TerraFERMA benchmark descriptions (prototype version) [doi:10.6084/m9.figshare.1486477](http://dx.doi.org/10.6084/m9.figshare.1486477)
+* TerraFERMA benchmark descriptions (TerraFERMA version 1.0) [doi:10.6084/m9.figshare.1486477](http://dx.doi.org/10.6084/m9.figshare.1486477)
 
 Shorter version of the benchmarks where we, for example, jump to a steady state solution directly rather than time-stepping towards
 it, are also available.  See:
@@ -144,8 +144,10 @@ it, are also available.  See:
 
 Some of these are run regularly on [buildbot](http://sreabhan.ldeo.columiba.edu:8010).  For example:
 
-* Blankenbach et al., 1989 - [buildbot](http://sreabhan.ldeo.columbia.edu:8010/waterfall?show=Benchmarks-tferma_benchmarks_master-blankenbach)
-* Simpson and Spiegelman, 2011 - [buildbot](http://sreabhan.ldeo.columbia.edu:8010/waterfall?show=Benchmarks-tferma_benchmarks_master-simpson)
+|                          |       buildbot                           |
+|--------------------------|:----------------------------------------:|
+| Blankenbach et al., 1989 | [![(unknown status)](http://sreabhan.ldeo.columbia.edu:8010/png?builder=Benchmarks-tferma_benchmarks_master-blankenbach "last build status")](http://sreabhan.ldeo.columbia.edu:8010/waterfall?show=Benchmarks-tferma_benchmarks_master-blankenbach) |
+| Simpson and Spiegelman, 2011 | [![(unknown status)](http://sreabhan.ldeo.columbia.edu:8010/png?builder=Benchmarks-tferma_benchmarks_master-simpson "last build status")](http://sreabhan.ldeo.columbia.edu:8010/waterfall?show=Benchmarks-tferma_benchmarks_master-simpson) |
 
 Additionally, all benchmark input files are build tested by the [buildbot](http://sreabhan.ldeo.columbia.edu:8010/waterfall?category=benchmarks) on all platforms.
 
