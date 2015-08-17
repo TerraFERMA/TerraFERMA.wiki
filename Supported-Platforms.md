@@ -1,4 +1,17 @@
+<!-- START doctoc generated TOC please keep comment here to allow auto update -->
+<!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 [TerraFERMA Home](http://terraferma.github.io) | [Wiki Home](Home)
+
+- [Desktops](#desktops)
+- [Clusters](#clusters)
+  - [Raijin](#raijin)
+  - [Yeti](#yeti)
+
+<!-- END doctoc generated TOC please keep comment here to allow auto update -->
+
+
+
+# Desktops
 
 Our primary development and production systems run Ubuntu, however, we aim to support a number of other platforms.  "Supported" here means that we
 maintain a buildbot on a virtual machine with that operating system and test that it builds (from a clean installation) and
@@ -19,4 +32,30 @@ Our list of support platforms currently includes (with links to the relevant bui
 
 Note that the Mac OS X 10.7 builder is run on a laptop so frequently shows failures due to unexpected termination of the installation and testing process.
 
+# Clusters
 
+We don't test on any clusters so don't technically support any, however we are running our own simulations on a number of systems.
+
+## Raijin
+
+[Raijin](http://nci.org.au/systems-services/national-facility/peak-system/raijin/) uses [RHEL
+6](https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/) and can build TerraFERMA using
+[Dorsal](Installation#dorsal) almost identically to our [CentOS 6.6](http://wiki.centos.org/Manuals/ReleaseNotes/CentOS6.6)
+[supported
+platform](#desktops).  The few tweaks necessary on Raijin are available in the `tferma-master-raijin` branch of Dorsal:
+
+````
+git clone -b tferma-master-raijin git@bitbucket.org:tferma/dorsal.git
+````
+
+## Yeti
+
+[Yeti](https://wikis.cuit.columbia.edu/confluence/display/rcs/Yeti+HPC+Cluster+User+Documentation) uses [RHEL
+6](https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/) and can build TerraFERMA using
+[Dorsal](Installation#dorsal) almost identically to our [CentOS 6.6](http://wiki.centos.org/Manuals/ReleaseNotes/CentOS6.6)
+[supported
+platform](#desktops).  The few tweaks necessary on Raijin are available in the `tferma-master-raijin` branch of Dorsal:
+
+````
+git clone -b tferma-master-yeti git@bitbucket.org:tferma/dorsal.git
+````
