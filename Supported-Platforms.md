@@ -34,7 +34,7 @@ Note that the Mac OS X 10.7 builder is run on a laptop so frequently shows failu
 
 # Clusters
 
-We don't test on any clusters so don't technically support any, however we are running our own simulations on a number of systems.
+We don't continuously test on any clusters so don't technically support any, however we are running our own simulations on a number of systems.
 
 ## Raijin
 
