@@ -2,6 +2,8 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 [TerraFERMA Home](http://terraferma.github.io) | [Wiki Home](Home)
 
+- [Git](#git)
+  - [Bitbucket to Github](#bitbucket-to-github)
 - [Buildbot](#buildbot)
   - [New Virtual Machines](#new-virtual-machines)
     - [Initial Setup](#initial-setup)
@@ -21,7 +23,35 @@
 
 This page contains instructions on commonly undertaken administrative tasks related to maintaining TerraFERMA on our (primarily
 Ubuntu) systems.  Currently these mostly pertain to adding new tests to [buildbot](#buildbot) and managing commonly used
-[environment modules](#environment-modules).
+[environment modules](#environment-modules) as well as a few useful [git](#git) commands.
+
+# Git
+
+We primarily use git for our version control.  The [git home page](https://git-scm.com/) provides links to some excellent
+documentation for using it.  Here we just cover some basic commands that come in useful occasionally.
+
+## Bitbucket to Github
+
+In July 2015 we transitioned the public TerraFERMA repository from [bitbucket](http://bitbucket.org) to [github](http://github.com) (though some of our dependencies repositories
+remain on bitbucket as they themselves are forks and are therefore easier to maintain there).  If you cloned TerraFERMA before this you will want to switch over to github as we don't plan on maintaining
+the TerraFERMA bitbucket mirror.  To do this you can simply reclone from the new repository location:
+
+    git clone git@github.com:TerraFERMA/TerraFERMA.git
+
+or, if you have local modifications you wish to preserve you can adjust the remote on your current clone using the command:
+
+    git remote set-url origin git@github.com:TerraFERMA/TerraFERMA.git
+
+This assumes that you cloned directly from bitbucket and hence have the standard `origin` remote.  Modify the command as necessary
+if this isn't true.  After adjusting the remote url fetch or pull as normal:
+
+    git fetch
+
+or
+
+    git pull
+
+to get the latest changes from the new repository.
 
 # Buildbot
 
