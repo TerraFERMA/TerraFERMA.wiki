@@ -34,7 +34,7 @@ Note that the Mac OS X 10.7 builder is run on a laptop so frequently shows failu
 
 # Clusters
 
-We don't test on any clusters so don't technically support any, however we are running our own simulations on a number of systems.
+We don't continuously test on any clusters so don't technically support any, however we are running our own simulations on a number of systems.
 
 ## Raijin
 
@@ -54,7 +54,7 @@ git clone -b tferma-master-raijin git@bitbucket.org:tferma/dorsal.git
 6](https://access.redhat.com/documentation/en-US/Red_Hat_Enterprise_Linux/6/) and can build TerraFERMA using
 [Dorsal](Installation#dorsal) almost identically to our [CentOS 6.6](http://wiki.centos.org/Manuals/ReleaseNotes/CentOS6.6)
 [supported
-platform](#desktops).  The few tweaks necessary on Raijin are available in the `tferma-master-raijin` branch of Dorsal:
+platform](#desktops).  The few tweaks necessary on Yeti are available in the `tferma-master-yeti` branch of Dorsal:
 
 ````
 git clone -b tferma-master-yeti git@bitbucket.org:tferma/dorsal.git
