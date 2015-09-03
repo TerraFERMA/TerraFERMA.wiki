@@ -191,7 +191,7 @@ Install [open ssh server](http://www.openssh.com):
 
     sudo apt-get install openssh-server
 
-where we have assumed an Ubuntu machine.  Set up the virtual machine with a static IP address on the 192.168.122.* network that
+where we have assumed an Ubuntu machine.  Set up the virtual machine with a static IP address on the 192.168.122.* network (netmask: 255.255.255.0, gateway: 192.168.122.1, DNS server: 192.168.122.1) that
 isn't 192.168.122.1 or any of the others already defined in the host machine's (most likely `sreabhan`) `/etc/hosts` file.
 
 Once this is set up reboot the virtual machine and add it to the host machine's `/etc/hosts` file as:
