@@ -415,7 +415,7 @@ and in the `tutorials` directory of the source code:
 
     git clone https://github.com/TerraFERMA/TerraFERMA.git
 
-along with worked example input option files.  Within the 'tutorials' directory the cookbook can be built using the command:
+along with worked example input option files.  Within the `tutorials/manual` directory, the cookbook can be built using the command:
 
     cmake -P build.cmake
 
