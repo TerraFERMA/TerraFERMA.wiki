@@ -2,15 +2,15 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 [TerraFERMA Home](http://terraferma.github.io) | [Wiki Home](Home)
 
-- [Manual Installation](#manual-installation)
-  - [Ubuntu 14.04](#ubuntu-1404)
-    - [Dependency Installation](#dependency-installation)
-    - [TerraFERMA Installation](#terraferma-installation)
-    - [Final Steps](#final-steps)
 - [Scripted Installation](#scripted-installation)
   - [Dorsal](#dorsal)
     - [Set-Up](#set-up)
     - [Installation](#installation)
+    - [Final Steps](#final-steps)
+- [Manual Installation](#manual-installation)
+  - [Ubuntu 14.04](#ubuntu-1404)
+    - [Dependency Installation](#dependency-installation)
+    - [TerraFERMA Installation](#terraferma-installation)
     - [Final Steps](#final-steps-1)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
