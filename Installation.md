@@ -8,7 +8,7 @@
     - [Installation](#installation)
     - [Final Steps](#final-steps)
 - [Manual Installation](#manual-installation)
-  - [Ubuntu 14.04](#ubuntu-1404)
+  - [Ubuntu 16.04](#ubuntu-1604)
     - [Dependency Installation](#dependency-installation)
     - [TerraFERMA Installation](#terraferma-installation)
     - [Final Steps](#final-steps-1)
@@ -128,10 +128,11 @@ platforms](Supported Platforms) page.
 
 # Manual Installation
 
-## Ubuntu 14.04
+## Ubuntu 16.04
 
-These instructions describe the installation of TerraFERMA on a clean [Ubuntu](http://www.ubuntu.com) 14.04LTS system however they are known to work
-on more recent versions as well.  Installation on a range of Ubuntu versions is also possible using the [Dorsal](#dorsal) script however by default that method installs a lot of dependencies that may duplicate previously installed packages.  This
+These instructions describe the installation of TerraFERMA on a clean [Ubuntu](http://www.ubuntu.com) 16.04LTS system however they
+are known to work with minor modifications on other versions as well.  
+Installation on a range of Ubuntu versions is also possible using the [Dorsal](#dorsal) script however by default that method installs a lot of dependencies that may duplicate previously installed packages.  This
 guide is therefore intended to be customizable by more experienced users so that such duplication may be avoided.
 
 [Ubuntu](http://www.ubuntu.com) is our primary development platform and where we have most experience/resources for fixing problems.
@@ -201,18 +202,17 @@ these is trival (assuming sudo permissions are available):
                          python-ply \
                          python-sympy \
                          python-pytest \
-                         swig2.0 \
+                         python-setuptools \
+                         swig3.0 \
+                         libeigen3-dev \
                          libboost-dev \
                          libboost-filesystem-dev \
                          libboost-program-options-dev \
-                         libboost-system-dev \
-                         libboost-thread-dev \ 
                          libboost-iostreams-dev \
-                         libeigen3-dev \
-                         libvtk5-dev libvtk5.8-qt4 \
-                         python-vtk libvtkgdcm-java \
+                         libboost-timer-dev \
+                         libvtk5-dev python-vtk \
+                         libvtk-java libvtk5-qt4-dev \
                          libhdf5-openmpi-dev \
-                         libcppunit-dev \
                          gmsh
 
 This leaves only the major dependencies of [PETSc](#petsc), [FEniCS](#fenics) and [SPuD](#spud).
@@ -278,16 +278,17 @@ FEniCS provides detailed installation instructions on [their homepage](http://fe
 through packages like [HashDist](https://hashdist.github.io/) and [Docker](https://www.docker.com/).  What follows is our typical
 manual installation method on our Ubuntu development platforms.
 
-We use five components of FEniCS, which we maintain our own forks and branches of:
+We use six components of FEniCS, which we maintain our own forks and branches of:
 
 * [UFL](https://bitbucket.org/tferma/ufl)
 * [FIAT](https://bitbucket.org/tferma/fiat)
+* [DIJITSO](https://bitbucket.org/tferma/dijitso)
 * [Instant](https://bitbucket.org/tferma/instant)
 * [FFC](https://bitbucket.org/tferma/ffc)
 * [DOLFIN](https://bitbucket.org/tferma/dolfin)
 
 Unlike with PETSc, these forks do differ from the main repositories ([UFL](https://bitbucket.org/fenics-project/ufl),
-[FIAT](https://bitbucket.org/fenics-project/fiat), [Instant](https://bitbucket.org/fenics-project/instant),
+[FIAT](https://bitbucket.org/fenics-project/fiat), [DIJITSO](https://bitbucket.org/fenics-project/dijitso), [Instant](https://bitbucket.org/fenics-project/instant),
 [FFC](https://bitbucket.org/fenics-project/ffc), [DOLFIN](https://bitbucket.org/fenics-project/dolfin)), containing modifications
 and extra features to allow them to interact with TerraFERMA.  At the time of writing these modifcations exist mostly in DOLFIN,
 with some minor changes to FFC.  This varies as features and bug fixes get merged into the main FEniCS repositories.
@@ -297,19 +298,27 @@ suitable location:
 
     git clone https://bitbucket.org/tferma/ufl.git
     git clone https://bitbucket.org/tferma/fiat.git
+    git clone https://bitbucket.org/tferma/dijitso.git
     git clone https://bitbucket.org/tferma/instant.git
     git clone https://bitbucket.org/tferma/ffc.git
     git clone https://bitbucket.org/tferma/dolfin.git
 
-The first four components (UFL, FIAT, Instant and FFC) require only a simple python based configuration process:
+The first five components (UFL, FIAT, Dijitso, Instant and FFC) require only a simple python based configuration process:
 
     export FENICS_PREFIX=<fenics installation path>    # edit here to enter an installation prefix
+    
+    mkdir -p $FENICS_PREFIX/lib/python2.7/site-packages
+    export PYTHONPATH=$PYTHONPATH:$FENICS_PREFIX/lib/python2.7/site-packages
 
     cd ufl
     python setup.py install --prefix=$FENICS_PREFIX
     cd ../
 
     cd fiat
+    python setup.py install --prefix=$FENICS_PREFIX
+    cd ../
+
+    cd dijitso
     python setup.py install --prefix=$FENICS_PREFIX
     cd ../
 
@@ -333,7 +342,6 @@ In addition we need to set some environment variables so that we can find PETSc 
 
     export PETSC_DIR=$PETSC_PREFIX
     export PATH=$FENICS_PREFIX/bin:$PATH
-    export PYTHONPATH=$FENICS_PREFIX/lib/python2.7/site-packages:$PYTHONPATH
 
 Rather than setting environment variables manually like above, we generally use environment modules to more easily manage these
 variables (see [below](#environment)) but for simplicity stick to the manual method in this explanation.  Once the
