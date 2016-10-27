@@ -146,8 +146,8 @@ Some of these are run regularly on [buildbot](http://sreabhan.ldeo.columiba.edu:
 
 |                          |       buildbot                           |
 |--------------------------|:----------------------------------------:|
-| Blankenbach et al., 1989 | [![(unknown status)](http://sreabhan.ldeo.columbia.edu:8010/png?builder=Benchmarks-tferma_benchmarks_masternew-blankenbach "last build status")](http://sreabhan.ldeo.columbia.edu:8010/waterfall?show=Benchmarks-tferma_benchmarks_masternew-blankenbach) |
-| Simpson and Spiegelman, 2011 | [![(unknown status)](http://sreabhan.ldeo.columbia.edu:8010/png?builder=Benchmarks-tferma_benchmarks_masternew-simpson "last build status")](http://sreabhan.ldeo.columbia.edu:8010/waterfall?show=Benchmarks-tferma_benchmarks_masternew-simpson) |
+| Blankenbach et al., 1989 | [![(unknown status)](http://sreabhan.ldeo.columbia.edu:8010/png?builder=Benchmarks-tferma_benchmarks_master-blankenbach "last build status")](http://sreabhan.ldeo.columbia.edu:8010/waterfall?show=Benchmarks-tferma_benchmarks_master-blankenbach) |
+| Simpson and Spiegelman, 2011 | [![(unknown status)](http://sreabhan.ldeo.columbia.edu:8010/png?builder=Benchmarks-tferma_benchmarks_master-simpson "last build status")](http://sreabhan.ldeo.columbia.edu:8010/waterfall?show=Benchmarks-tferma_benchmarks_master-simpson) |
 
 Additionally, all benchmark input files are build tested by the [buildbot](http://sreabhan.ldeo.columbia.edu:8010/waterfall?category=benchmarks) on all platforms.
 
