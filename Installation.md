@@ -62,7 +62,7 @@ On a Mac it is necessary first to start XQuartz and find the machine's IP addres
     open -a XQuartz
     ip=$(ifconfig en0 | grep inet | awk '$1=="inet" {print $2}')
     xhost + ${ip}
-    docker run -it -e DISPLAY=${ip}:0 -v /tmp/.X11_unix:/tmp terraferma/dev
+    docker run -it --rm -e DISPLAY=${ip}:0 -v /tmp/.X11_unix:/tmp terraferma/dev
     xhost - ${ip}
 
 Note that above we have dropped the option to share the host machine's current directory with the container but it can easily be included again
