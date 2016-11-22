@@ -2,6 +2,7 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 [TerraFERMA Home](http://terraferma.github.io) | [Wiki Home](Home)
 
+- [Docker](#docker)
 - [Scripted Installation](#scripted-installation)
   - [Dorsal](#dorsal)
     - [Set-Up](#set-up)
