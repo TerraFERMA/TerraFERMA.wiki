@@ -78,7 +78,16 @@ When you are finished running docker,  unset the xhost
     xhost - ${ip}
 
 Note that above we have dropped the option to share the host machine's current directory with the container but it can easily be included again
-by using the option `-v $PWD:/home/tfuser/shared` before the `terraferma/dev` argument as before.
+by using the option `-v $PWD:/home/tfuser/shared` before the `terraferma/dev` argument as before.  The complete `docker run` command would then
+be:
+
+    docker run -it --rm -e DISPLAY=$DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix -v $PWD:/home/tfuser/shared terraferma/dev
+
+on Linux and:
+
+    docker run -it --rm -e DISPLAY=${ip}:0 -v /tmp/.X11_unix:/tmp -v $PWD:/home/tfuser/shared terraferma/dev
+
+on a Mac.
 
 
 In addition to `terraferma/dev`, we provide several different Docker configurations that can be used in the more generic command 
