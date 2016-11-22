@@ -78,7 +78,7 @@ When you are finished running docker,  unset the xhost
     xhost - ${ip}
 
 Note that above we have dropped the option to share the host machine's current directory with the container but it can easily be included again
-with the option `-v $PWD:/home/tfuser/shared` as before.
+by using the option `-v $PWD:/home/tfuser/shared` before the `terraferma/dev` argument as before.
 
 
 In addition to `terraferma/dev`, we provide several different Docker configurations that can be used in the more generic command 
