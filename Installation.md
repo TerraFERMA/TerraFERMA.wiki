@@ -16,12 +16,89 @@
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
 [TerraFERMA](http://terraferma.github.io) has numerous dependencies so can be a little daunting to install.  Here we provide
-instructions for installing [manually](#manual-installation) and [using a script](#scripted-installation).
+instructions for installing [manually](#manual-installation), [using a script](#scripted-installation) and [using docker](#docker).
 
 Creating an executable using TerraFERMA is a two step process.  The instructions below detail the installation of a standalone
 library and supporting scripts and other files that, together with various dependencies, provide an interface for the user
 to describe their model.  User input is then required before an executable is generated.  For more details on this second step see the
 [running TerraFERMA](Running TerraFERMA) and [documentation](Documentation) sections of the wiki.
+
+# Docker
+
+[Docker](https://www.docker.com/) is an open-source project that automates the deployment of Linux applications by building them
+inside software containers that contain everything the application needs to run.  For our purposes, these containers can be thought 
+of like virtual machines but have a much reduced overhead (depending on the operating system they run on).   We provide several
+[Docker image files](https://github.com/TerraFERMA/docker) describing different versions of TerraFERMA.  These run TerraFERMA inside
+an Ubuntu container and are automatically built on [Docker Hub](https://hub.docker.com/u/terraferma/dashboard/) and tested nightly on our
+[buildbot](http://sreabhan.ldeo.columbia.edu:8010/waterfall?category=docker).
+
+To get started with TerraFERMA through Docker:
+
+1. [Install Docker](https://docs.docker.com/engine/getstarted/step_one/)
+2. In a terminal and with an internet connection run the TerraFERMA image:
+
+        docker run -it --rm terraferma/dev
+
+Step 2 above will automatically download the latest [`terraferma/dev`](https://hub.docker.com/r/terraferma/dev/) image from Docker Hub, run 
+a container based on that image interactively and with a pseudo-tty connection (`-it`), and place the user in a bash shell with a
+full installation of TerraFERMA available.  Additionally the container will be automatically removed on exiting the shell (`--rm`).
+See the [Docker documentation](https://docs.docker.com/) for instructions on retaining, naming and reconnecting to containers.
+
+Files can be shared between the user's computer and the container using the `-v` option.  A mount point is provided in the image at
+`/home/tfuser/shared`.  For example to run the container, sharing the contents of the current directory on the user's computer use:
+
+    docker run -it --rm -v $PWD:/home/tfuser/shared terraferma/dev 
+
+In order to open the TerraFERMA GUI diamond from within a Docker container it is also necessary to share an X connection between the
+host computer and the container.  How this is done depends on the operating system of the host computer.  
+
+On Linux use:
+
+    docker run -it --rm -e DISPLAY=$DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix terraferma/dev
+
+On a Mac it is necessary first to start XQuartz and find the machine's IP address:
+
+    open -a XQuartz
+    ip=$(ifconfig en0 | grep inet | awk '$1=="inet" {print $2}')
+    xhost + ${ip}
+    docker run -it -e DISPLAY=${ip}:0 -v /tmp/.X11_unix:/tmp terraferma/dev
+    xhost - ${ip}
+
+Note that above we have dropped the option to share the host machine's current directory with the container but it can easily be included again
+with the option `-v $PWD:/home/tfuser/shared` as before.
+
+In addition to `terraferma/dev`, we provide several different Docker configurations that can be used in the more generic command 
+format:
+
+    docker run -it --rm terraferma/<image name>:<tag name>
+
+Where `<image name>` and `<tag name>` should be chosen from the following lists.
+
+| `<image name>` | description                                                                      |
+|-----------|-----------------------------------------------------------------------------------|
+| `dev`     | A fully functional deployment of TerraFERMA and all its required dependencies.     |
+| `dev-env` | Only dependencies installed.  TerraFERMA not installed.  Intended for developers.  |
+| `base`    | A stripped down Ubuntu container.  No dependencies or TerraFERMA installed.      |
+
+This image naming structure closely follows that used by [FEniCS](https://bitbucket.org/fenics-project/docker/).  
+
+| `<tag name>` | description                                                                      | buildbot status |
+|-----------|-----------------------------------------------------------------------------------|:----------------:|
+| `latest`  | The latest version of TerraFERMA.  Automatically rebuilt after every update.  The tag name defaults to this if unspecified (as above). | [![(unknown status)](http://sreabhan.ldeo.columbia.edu:8010/png?builder=Docker-terraferma_dev_latest "last build status")](http://sreabhan.ldeo.columbia.edu:8010/waterfall?show=Docker-terraferma_dev_latest) |
+| `v1.0`    | The first release of TerraFERMA.  | [![(unknown status)](http://sreabhan.ldeo.columbia.edu:8010/png?builder=Docker-terraferma_dev_v1.0 "last build status")](http://sreabhan.ldeo.columbia.edu:8010/waterfall?show=Docker-terraferma_dev_v1.0) |
+| `v0.9`    | Final pre-release version of TerraFERMA.      | [![(unknown status)](http://sreabhan.ldeo.columbia.edu:8010/png?builder=Docker-terraferma_dev_v0.9 "last build status")](http://sreabhan.ldeo.columbia.edu:8010/waterfall?show=Docker-terraferma_dev_v0.9) |
+| `dolfin-master` | Version of TerraFERMA requiring no modifications of DOLFIN/FEniCS. | [![(unknown status)](http://sreabhan.ldeo.columbia.edu:8010/png?builder=Docker-terraferma_dev_dolfinmaster "last build status")](http://sreabhan.ldeo.columbia.edu:8010/waterfall?show=Docker-terraferma_dev_dolfinmaster) |
+| `debug`   | As `latest` but with debugging compilation symbols enabled. | [![(unknown status)](http://sreabhan.ldeo.columbia.edu:8010/png?builder=Docker-terraferma_dev_debug "last build status")](http://sreabhan.ldeo.columbia.edu:8010/waterfall?show=Docker-terraferma_dev_debug) |
+
+To keep up with the most up to date version of TerraFERMA through docker it is necessary to update the image periodically:
+
+    docker pull terraferma/dev
+
+as the image is only downloaded automatically the first time it is run.
+
+Once running the `terraferma/dev` Docker image provides the user with access to a fully functional installation of TerraFERMA.  In the home directory the image contains symbolic links to the pre-installed [test and tutorial suites](Testing) where various input files can be browsed and run.  Alternatively other files can be imported into, shared with or designed in the container.  For more details on building models see the 
+[running TerraFERMA](Running TerraFERMA) and [documentation](Documentation) sections of the wiki, particularly the [cookbook](Documentation#cookbook).
+
 
 # Scripted Installation
 
