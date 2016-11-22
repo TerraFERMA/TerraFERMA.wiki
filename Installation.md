@@ -57,16 +57,29 @@ On Linux use:
 
     docker run -it --rm -e DISPLAY=$DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix terraferma/dev
 
-On a Mac it is necessary first to start XQuartz and find the machine's IP address:
+On a Mac:  these instructions assume that 
+
+* You are using Docker for Mac (not Docker toolbox) 
+* You have installed XQuartz (v2.7.10 or later)
+* You have set the XQuartz security preferences to "Allow Connections from Network Clients" ![](figures/xquartz_preference.png)
+
+Then start XQuartz, find the machine's IP address, and set the xhost
 
     open -a XQuartz
     ip=$(ifconfig en0 | grep inet | awk '$1=="inet" {print $2}')
     xhost + ${ip}
+    
+Run Docker for Mac with the correct display
+
     docker run -it --rm -e DISPLAY=${ip}:0 -v /tmp/.X11_unix:/tmp terraferma/dev
+
+When you are finished running docker,  unset the xhost
+
     xhost - ${ip}
 
 Note that above we have dropped the option to share the host machine's current directory with the container but it can easily be included again
 with the option `-v $PWD:/home/tfuser/shared` as before.
+
 
 In addition to `terraferma/dev`, we provide several different Docker configurations that can be used in the more generic command 
 format:
