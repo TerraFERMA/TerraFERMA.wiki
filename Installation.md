@@ -53,11 +53,21 @@ Files can be shared between the user's computer and the container using the `-v`
 In order to open the TerraFERMA GUI diamond from within a Docker container it is also necessary to share an X connection between the
 host computer and the container.  How this is done depends on the operating system of the host computer.  
 
-On Linux use:
+On *Linux* use:
 
     docker run -it --rm -e DISPLAY=$DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix terraferma/dev
 
-On a Mac:  these instructions assume that 
+On some systems (and for some users) it may also be necessary to run
+
+    xhost local:$USER
+
+before the `docker run` command, or
+
+    xhost local:root
+
+if running Docker using `sudo`.
+
+On a *Mac*:  these instructions assume that 
 
 * You are using Docker for Mac (not Docker toolbox) 
 * You have installed XQuartz (v2.7.10 or later)
