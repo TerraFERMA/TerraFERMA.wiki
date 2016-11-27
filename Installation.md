@@ -320,6 +320,7 @@ these is trival (assuming sudo permissions are available):
                          libboost-program-options-dev \
                          libboost-iostreams-dev \
                          libboost-timer-dev \
+                         libboost-chrono-dev \
                          libvtk5-dev python-vtk \
                          libvtk-java libvtk5-qt4-dev \
                          libhdf5-openmpi-dev \
