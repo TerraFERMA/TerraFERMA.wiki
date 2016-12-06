@@ -30,7 +30,7 @@ to describe their model.  User input is then required before an executable is ge
 inside software containers that contain everything the application needs to run.  For our purposes, these containers can be thought 
 of like virtual machines but have a much reduced overhead (depending on the operating system they run on).   We provide several
 [Docker image files](https://github.com/TerraFERMA/docker) describing different versions of TerraFERMA.  These run TerraFERMA inside
-an Ubuntu container and are automatically built on [Docker Hub](https://hub.docker.com/u/terraferma/dashboard/) and tested nightly on our
+an Ubuntu container and are automatically built on [Docker Hub](https://hub.docker.com/r/terraferma/) and tested nightly on our
 [buildbot](http://sreabhan.ldeo.columbia.edu:8010/waterfall?category=docker).
 
 To get started with TerraFERMA through Docker:
