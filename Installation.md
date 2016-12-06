@@ -269,7 +269,7 @@ In the course of installing these we also end up installing some of their depend
 * [ScaLAPACK](http://www.netlib.org/scalapack/)
 * [MUMPS](http://mumps.enseeiht.fr/)
 
-though foruntately this is made a lot easier by PETSc (see [below](#petsc)).  
+though fortunately this is made a lot easier by PETSc (see [below](#petsc)).  
 
 In addition we have some lighter-weight dependencies on, for example, version control software, various python modules and compilers, amongst other things:
 
