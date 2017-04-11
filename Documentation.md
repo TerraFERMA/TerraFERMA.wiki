@@ -237,7 +237,7 @@ is also available.
 
 All TerraFERMA executables can be run with the command line flags `-v<level>` and `-l`.  `-v` controls the level of verbosity and
 uses the same levels as [DOLFIN](#dolfin) from FEniCS.  A good starting level (and the default in simulations run through our helper
-scripts (see [running TerraFERMA](Running TerraFERMA) and [additional tools](Tools)) is `-vINFO`, which will print
+scripts (see [running TerraFERMA](Running-TerraFERMA) and [additional tools](Tools)) is `-vINFO`, which will print
 various information to stdout and stderr about the progress of a simulation.  If also run with `-l` simulations will redirect stdout
 and stderr to `terraferma.log-<process rank>` and `terraferma.err-<process rank>` respectively.  Looking through these log can
 provide additional useful diagnostic debugging output.  In particular some of the monitors available in the [linear
@@ -438,7 +438,7 @@ tracker](https://github.com/terraferma/terraferma/issues) for us to improve.
 ## Structure
 
 TerraFERMA principally comprises two components, [an installable library and associated tools](Installation) known as *buckettools*
-and an options specific executable that isn't compiled until [runtime](Running TerraFERMA).  
+and an options specific executable that isn't compiled until [runtime](Running-TerraFERMA).  
 
 *Buckettools* is the core of TerraFERMA, containing the vast majority of the code.  It is designed, in
 principle, to be a standalone library.  In particular, we aim not to "steal main."  This means that the non-buckettools code base of TerraFERMA proper is very

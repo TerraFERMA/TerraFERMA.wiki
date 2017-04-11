@@ -22,7 +22,7 @@ instructions for installing [manually](#manual-installation), [using a script](#
 Creating an executable using TerraFERMA is a two step process.  The instructions below detail the installation of a standalone
 library and supporting scripts and other files that, together with various dependencies, provide an interface for the user
 to describe their model.  User input is then required before an executable is generated.  For more details on this second step see the
-[running TerraFERMA](Running TerraFERMA) and [documentation](Documentation) sections of the wiki.
+[running TerraFERMA](Running-TerraFERMA) and [documentation](Documentation) sections of the wiki.
 
 # Docker
 
@@ -130,7 +130,7 @@ To keep up with the most up to date version of TerraFERMA through docker it is n
 as the image is only downloaded automatically the first time it is run.
 
 Once running the `terraferma/dev` Docker image provides the user with access to a fully functional installation of TerraFERMA.  In the home directory the image contains symbolic links to the pre-installed [test and tutorial suites](Testing) where various input files can be browsed and run.  Alternatively other files can be imported into, shared with or designed in the container.  For more details on building models see the 
-[running TerraFERMA](Running TerraFERMA) and [documentation](Documentation) sections of the wiki, particularly the [cookbook](Documentation#cookbook).
+[running TerraFERMA](Running-TerraFERMA) and [documentation](Documentation) sections of the wiki, particularly the [cookbook](Documentation#cookbook).
 
 
 # Scripted Installation
@@ -139,7 +139,7 @@ Once running the `terraferma/dev` Docker image provides the user with access to 
 
 [Dorsal](https://bitbucket.org/fenics-project/dorsal-retired) was the installation script for FEniCS before being retired in favor
 of [HashDist](https://hashdist.github.io/).  We still maintain our own branch of [Dorsal](https://bitbucket.org/tferma/dorsal) for
-TerraFERMA (and dependency) installations and use it to test TerraFERMA on our [supported platforms](Supported Platforms).  These
+TerraFERMA (and dependency) installations and use it to test TerraFERMA on our [supported platforms](Supported-Platforms).  These
 builds are generally on clean operating systems so some modification of the instructions below may be necessary.
 
 While more platforms are supported by this installation method, Dorsal will install a large number of dependencies from source that
@@ -234,7 +234,7 @@ simple (but fundamental) problems.  This may take some time however at the end t
 along with a summary of the names of any failing tests.
 
 To find out more about this testing stage and to see the current status of our buildbots please see the [supported
-platforms](Supported Platforms) page.
+platforms](Supported-Platforms) page.
 
 # Manual Installation
 
@@ -571,7 +571,7 @@ simple (but fundamental) problems.  This may take some time however at the end t
 along with a summary of the names of any failing tests.
 
 To find out more about this testing stage and to see the current status of our buildbots please see the [supported
-platforms](Supported Platforms) page.
+platforms](Supported-Platforms) page.
 
 #### Environment
 

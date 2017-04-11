@@ -67,7 +67,7 @@ under the username `ldeobuildbot`.
 Any machine (including [virtual machines](#new-virtual-machines)) can be configured to be a buildslave.  These are generally
 also configured with a `buildbot` account and are added to the buildbot following the instructions [below](#new-buildslaves).  The
 buildslaves are where the builds are actually run before the results are communicated back to the buildmaster.  Hence our [supported
-platforms](Supported Platforms) are all buildslaves.
+platforms](Supported-Platforms) are all buildslaves.
 
 Adding a new builder or buildslave to the TerraFERMA buildbot can be accomplished using the instructions below.  These can require
 sudo permissions and shouldn't be attempted if you don't know what you're doing or without backing up the buildbot configuration
@@ -79,7 +79,7 @@ first (see above).
 [AMCG](https://www.imperial.ac.uk/engineering/departments/earth-science/research/research-groups/amcg/) wiki.
 
 Some of the TerraFERMA buildbot queues are run on a series of [KVM](http://www.linux-kvm.org) (Kernel Virual Machine) instances.
-These run a variety of operating systems (see [supported platforms](Supported Platforms)).  The following instructions describe setting up one of these virtual machines.
+These run a variety of operating systems (see [supported platforms](Supported-Platforms)).  The following instructions describe setting up one of these virtual machines.
 
 ### Initial Setup
 
