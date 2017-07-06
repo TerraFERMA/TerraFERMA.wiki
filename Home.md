@@ -12,9 +12,9 @@ TerraFERMA inherits most of its functionality from the underlying libraries but 
 
 Please use the links below to browse the wiki:
 * [Installation](Installation)
-* [Supported Platforms](Supported Platforms)
+* [Supported Platforms](Supported-Platforms)
 * [Testing](Testing)
-* [Running TerraFERMA](Running TerraFERMA)
+* [Running TerraFERMA](Running-TerraFERMA)
 * [Documentation](Documentation)
 * [Additional Tools](Tools)
 * [Administration](Administration)
