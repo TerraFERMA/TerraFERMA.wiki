@@ -2,6 +2,7 @@
 <!-- DON'T EDIT THIS SECTION, INSTEAD RE-RUN doctoc TO UPDATE -->
 [TerraFERMA Home](http://terraferma.github.io) | [Wiki Home](Home)
 
+- [Cookbook](#cookbook)
 - [Glossary](#glossary)
   - [TerraFERMA](#terraferma)
     - [system](#system)
@@ -25,7 +26,6 @@
     - [PETSc](#petsc)
     - [FEniCS](#fenics)
     - [SPuD](#spud)
-- [Cookbook](#cookbook)
 - [Options](#options)
 - [Code](#code)
   - [Structure](#structure)
@@ -38,9 +38,25 @@ TerraFERMA provides a hierarchical options tree and front-end that allows the us
 using finite elements.  Starting with a blank options file however can be a daunting task.  Here we attempt to give a brief overview
 of the syntax of TerraFERMA by providing a [glossary](#glossary) of key terms.  This can be useful to prepare new users for what
 they can expect when looking through the various options.  However, the best way to get to grips with TerraFERMA is by working
-through some of the worked examples described in the [cookbook](#cookbook).  A more comprehsive listing and description of all the
+through some of the worked examples, which we describe first in the [cookbook](#cookbook).  A more comprehsive listing and description of all the
 options available is the [provided](#options) before a brief discussion of the overall [code structure and development](#code), which is
 aimed at any developers or debuggers.
+
+# Cookbook
+
+The best way to understand TerraFERMA is to try using it.  Please [download and install](Installation) the code and
+then try some worked examples from the cookbook.  This is available (and citeable) through
+[figshare](http://figshare.com):
+
+* TerraFERMA cookbook (version 1.0) [doi:10.6084/m9.figshare.1466786](http://dx.doi.org/10.6084/m9.figshare.1466786)
+
+and in the `tutorials` directory of the source code:
+
+    git clone https://github.com/TerraFERMA/TerraFERMA.git
+
+along with worked example input option files.  Within the `tutorials/manual` directory, the cookbook can be built using the command:
+
+    cmake -P build.cmake
 
 # Glossary
 
@@ -402,22 +418,6 @@ then used to populate the GUI ([diamond](#diamond)) for the model and define val
 
 *Diamond* is a GUI provided by SPuD that is automatically populated with an options tree described in the [schema](#schema).
 TerraFERMA uses diamond as its front end as well as the front end to some of the [additional tools](Tools).
-
-# Cookbook
-
-The best way to understand TerraFERMA is to try using it.  Please [download and install](Installation) the code and
-then try some worked examples from the cookbook.  This is available (and citeable) through
-[figshare](http://figshare.com):
-
-* TerraFERMA cookbook (version 1.0) [doi:10.6084/m9.figshare.1466786](http://dx.doi.org/10.6084/m9.figshare.1466786)
-
-and in the `tutorials` directory of the source code:
-
-    git clone https://github.com/TerraFERMA/TerraFERMA.git
-
-along with worked example input option files.  Within the `tutorials/manual` directory, the cookbook can be built using the command:
-
-    cmake -P build.cmake
 
 # Options
 
