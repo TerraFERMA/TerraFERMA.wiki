@@ -500,15 +500,9 @@ Then, install the spud components:
 
     sudo apt-get install libspud-dev diamond python-spud spudtools
 
-Alternatively, SPuD can be installed from source.
+Alternatively, SPuD can be installed from source.  First, checkout the source into a suitable location:
 
-First, make sure your system has [bzr](http://bazaar.canonical.com/en/) installed:
-
-    sudo apt-get install bzr
-
-Then, checkout the source into a suitable location:
-
-    bzr co lp:spud
+    git clone git@github.com:FluidityProject/spud.git
 
 The spud source is now ready for configuration, building and installation:
 
