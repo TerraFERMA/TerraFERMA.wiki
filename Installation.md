@@ -779,7 +779,7 @@ separate fork simply as a method of marking the latest version that TerraFERMA i
 
 To get our PETSc fork (and preferred branch), simply clone:
 
-    git clone -b sierracompilationfix https://bitbucket.org/tferma/petsc.git
+    git clone https://bitbucket.org/tferma/petsc.git
 
 into a suitable location.
 
