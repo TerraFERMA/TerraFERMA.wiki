@@ -952,7 +952,7 @@ in order for TerraFERMA to find the installation in the next step.  Additionally
 Once all the dependencies are installed, we can finally begin building the library component of TerraFERMA.  First clone it into a
 suitable location:
 
-    git clone https://github.com/TerraFERMA/TerraFERMA.git
+    git clone -b highsierratest https://github.com/TerraFERMA/TerraFERMA.git
 
 Like [FEniCS](#fenics), TerraFERMA uses CMake so allows out-of-tree builds:
 
