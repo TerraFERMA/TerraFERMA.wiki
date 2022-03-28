@@ -526,6 +526,324 @@ in order for TerraFERMA to find the installation in the next step.  Additionally
     export LD_LIBRARY_PATH=$SPUD_PREFIX/lib:$LD_LIBRARY_PATH
     export PYTHONPATH=$SPUD_PREFIX/lib/python2.7/site-packages:$PYTHONPATH
 
+
+## Ubuntu 18.04
+
+These instructions describe the installation of TerraFERMA on a clean [Ubuntu](http://www.ubuntu.com) 18.04LTS system however they
+are known to work with minor modifications on other versions as well.  
+Installation on a range of Ubuntu versions is also possible using the [Dorsal](#dorsal) script however by default that method installs a lot of dependencies that may duplicate previously installed packages.  This
+guide is therefore intended to be customizable by more experienced users so that such duplication may be avoided.
+
+[Ubuntu](http://www.ubuntu.com) is our primary development platform and where we have most experience/resources for fixing problems.
+If you can`t find your preferred operating system in our list of [supported platforms](Supported Platforms] but want to give
+TerraFERMA a try we recommend installing an Ubuntu virtual machine as a first step (either manually or using Dorsal).  The following
+steps are what we typically follow on our development platforms.
+
+### Dependency Installation
+
+TerraFERMA has three major dependencies:
+
+* [PETSc](https://www.mcs.anl.gov/petsc)
+* [FEniCS](http://fenicsproject.org)
+* [SPuD](https://www.imperial.ac.uk/engineering/departments/earth-science/research/research-groups/amcg/software/spud/)
+
+In the course of installing these we also end up installing some of their dependencies:
+
+* [SuiteSparse](http://faculty.cse.tamu.edu/davis/suitesparse.html)
+* [Hypre](http://acts.nersc.gov/hypre/)
+* [ML](https://trilinos.org/packages/ml/)
+* [ParMETIS](http://glaros.dtc.umn.edu/gkhome/metis/parmetis/overview)
+* [METIS](http://glaros.dtc.umn.edu/gkhome/metis/metis/overview)
+* [BLACS](http://www.netlib.org/blacs/)
+* [ScaLAPACK](http://www.netlib.org/scalapack/)
+* [MUMPS](http://mumps.enseeiht.fr/)
+
+though fortunately this is made a lot easier by PETSc (see [below](#petsc)).  
+
+In addition we have some lighter-weight dependencies on, for example, version control software, various python modules and compilers, amongst other things:
+
+* [Git](https://git-scm.com/)
+* [GCC](https://gcc.gnu.org/)
+* [CMake](http://www.cmake.org/)
+* [Open MPI](http://www.open-mpi.org/)
+* [Flex](http://flex.sourceforge.net/)
+* [BLAS](http://www.netlib.org/blas/)
+* [LAPACK](http://www.netlib.org/lapack/)
+* [Python](https://www.python.org/)
+* [NumPy](http://www.numpy.org/)
+* [SciPy](http://www.scipy.org/)
+* [matplotlib](http://matplotlib.org/)
+* [PLY](http://www.dabeaz.com/ply/)
+* [SymPy](http://www.sympy.org/)
+* [pytest](http://pytest.org/latest/)
+* [SWIG](http://www.swig.org/)
+* [Boost](http://www.boost.org/)
+* [Eigen](http://eigen.tuxfamily.org/)
+* [VTK](http://www.vtk.org/)
+* [HDF5](https://www.hdfgroup.org/HDF5/)
+* [CppUnit](http://sourceforge.net/projects/cppunit/)
+* [GMsh](http://geuz.org/gmsh/)
+
+Many of these are dependencies of either PETSc or FEniCS rather than TerraFERMA directly.  Luckily, in Ubuntu the installation of
+these is trival (assuming sudo permissions are available):
+
+    sudo apt-get install git \
+                         gcc g++ gfortran \
+                         cmake \
+                         openmpi-bin libopenmpi-dev \
+                         flex \
+                         libblas-dev \
+                         liblapack-dev \
+                         python \
+                         python-numpy \
+                         python-scipy \
+                         python-matplotlib \
+                         python-ply \
+                         python-sympy \
+                         python-pytest \
+                         python-setuptools \
+                         swig3.0 \
+                         libeigen3-dev \
+                         libboost-dev \
+                         libboost-filesystem-dev \
+                         libboost-program-options-dev \
+                         libboost-iostreams-dev \
+                         libboost-timer-dev \
+                         libboost-chrono-dev \
+                         libhdf5-openmpi-dev \
+                         libvtk6-dev python-vtk6 \
+                         libvtk6-java libvtk6-qt-dev \
+                         gmsh
+
+    sudo apt-get install python3 \
+                         python3-numpy \
+                         python3-scipy \
+                         python3-matplotlib \
+                         python3-ply \
+                         python3-sympy \
+                         python3-pytest \
+                         python3-setuptools
+
+    sudo apt-get install python-h5py python3-h5py python-mpi4py python3-mpi4py \
+                         python3-dev
+
+   
+    install pybind11...
+
+                      
+    cd python
+    python setup.py ...
+
+
+    python-gtk2-dev
+    pip2 install lxml
+    apt libcanberra-gtk-module
+    apt python-gtksourceview2
+   
+
+This leaves only the major dependencies of [PETSc](#petsc), [FEniCS](#fenics) and [SPuD](#spud).
+
+#### PETSc
+
+Comprehensive installation instructions for PETSc can be found on the [PETSc homepage](https://www.mcs.anl.gov/petsc).  Here we
+outline our typical installation procedure.
+
+We maintain our own fork of PETSc at [https://bitbucket.org/tferma/petsc](https://bitbucket.org/tferma/petsc).  At the time of
+writing there are no modifications when compared to the [main PETSc repository](https://bitbucket.org/petsc/petsc) (except that our
+fork tends to lag behind the main repository).  We maintain a
+separate fork simply as a method of marking the latest version that TerraFERMA is known to compile with, which is typically on the
+`maint` branch.
+
+To get our PETSc fork (and preferred branch), simply clone:
+
+    git clone https://bitbucket.org/tferma/petsc.git
+
+into a suitable location.
+
+Once downloaded, change into the petsc directory:
+
+    cd petsc
+
+and configure with instructions to download and install the majority of our second tier of dependencies above:
+
+    export PETSC_PREFIX=<petsc installation path>   # edit here to enter an installation prefix
+    ./configure --with-shared-libraries=1 \
+                --download-suitesparse=1 \
+                --download-hypre=1 \
+                --download-ml=1 \
+                --download-parmetis=1 \
+                --download-metis=1 \
+                --download-blacs=1 \
+                --download-scalapack=1 \
+                --download-mumps=1 \
+                --download-petsc4py=1 \
+                --with-debugging=0 \
+                --prefix=$PETSC_PREFIX
+
+Note that we typically provide a prefix for installation, which needs modifying above.  Following successful configuration, build
+PETSc using:
+
+    make PETSC_DIR=<petsc clone path> PETSC_ARCH=<architecture> all
+
+where, again, the directory and architecture will need modifying.  The PETSc configure process will guide you through the correct
+values here and it is normally easier just to copy the commands they suggest.
+
+Finally, once the build is complete, install PETSc to your installation prefix:
+
+    make PETSC_DIR=<petsc clone path> PETSC_ARCH=<architecture> install
+
+We also recommend you run the PETSc tests:
+
+    make PETSC_DIR=$PETSC_PREFIX PETSC_ARCH="" test
+
+to double check that the installation was succesful.
+
+#### FEniCS
+
+FEniCS provides detailed installation instructions on [their homepage](http://fenicsproject.org), including more automated methods
+through packages like [HashDist](https://hashdist.github.io/) and [Docker](https://www.docker.com/).  What follows is our typical
+manual installation method on our Ubuntu development platforms.
+
+We use six components of FEniCS, which we maintain our own forks and branches of:
+
+* [UFL](https://bitbucket.org/tferma/ufl)
+* [FIAT](https://bitbucket.org/tferma/fiat)
+* [DIJITSO](https://bitbucket.org/tferma/dijitso)
+* [FFC](https://bitbucket.org/tferma/ffc)
+* [DOLFIN](https://bitbucket.org/tferma/dolfin)
+
+Unlike with PETSc, these forks do differ from the main repositories ([UFL](https://bitbucket.org/fenics-project/ufl),
+[FIAT](https://bitbucket.org/fenics-project/fiat), [DIJITSO](https://bitbucket.org/fenics-project/dijitso), [Instant](https://bitbucket.org/fenics-project/instant),
+[FFC](https://bitbucket.org/fenics-project/ffc), [DOLFIN](https://bitbucket.org/fenics-project/dolfin)), containing modifications
+and extra features to allow them to interact with TerraFERMA.  At the time of writing these modifcations exist mostly in DOLFIN,
+with some minor changes to FFC.  This varies as features and bug fixes get merged into the main FEniCS repositories.
+
+For a typical production build we use the `tferma-master` branch of our forks, which is the default branch after cloning into a
+suitable location:
+
+    git clone https://bitbucket.org/tferma/ufl.git
+    git clone https://bitbucket.org/tferma/fiat.git
+    git clone https://bitbucket.org/tferma/dijitso.git
+    git clone https://bitbucket.org/tferma/ffc.git
+    git clone https://bitbucket.org/tferma/dolfin.git
+
+The first five components (UFL, FIAT, Dijitso, Instant and FFC) require only a simple python based configuration process:
+
+    export FENICS_PREFIX=<fenics installation path>    # edit here to enter an installation prefix
+    
+    FIXME: python version....
+    
+    mkdir -p $FENICS_PREFIX/lib/python3..../site-packages
+    export PYTHONPATH=$PYTHONPATH:$FENICS_PREFIX/lib/python3..../site-packages
+
+    cd ufl
+    python setup.py install --prefix=$FENICS_PREFIX
+    cd ../
+
+    cd fiat
+    python setup.py install --prefix=$FENICS_PREFIX
+    cd ../
+
+    cd dijitso
+    python setup.py install --prefix=$FENICS_PREFIX
+    cd ../
+
+    cd ffc
+    python setup.py install --prefix=$FENICS_PREFIX
+    cd ../
+
+where the installation path should be modified above.
+
+DOLFIN uses CMake for configuration, which allows out-of-tree builds:
+
+    cd dolfin
+    mkdir build
+    cd build
+
+In addition we need to set some environment variables so that we can find PETSc and the other FEniCS components:
+
+    export PETSC_DIR=$PETSC_PREFIX
+    export PATH=$FENICS_PREFIX/bin:$PATH
+
+Rather than setting environment variables manually like above, we generally use environment modules to more easily manage these
+variables (see [below](#environment)) but for simplicity stick to the manual method in this explanation.  Once the
+environment is set by your preferred method, DOLFIN can be configured using:
+
+    cmake -DCMAKE_BUILD_TYPE=RelWithDebInfo \
+          -DDOLFIN_ENABLE_CHOLMOD:BOOL=OFF \
+          -DDOLFIN_ENABLE_UMFPACK:BOOL=OFF \
+          -DDOLFIN_ENABLE_TRILINOS:BOOL=OFF \
+          -DDOLFIN_ENABLE_SLEPC:BOOL=OFF  \
+          -DMETIS_LIBRARY=${PETSC_DIR}/lib/libmetis.so \
+          -DPARMETIS_INCLUDE_DIRS=${PETSC_DIR}/include \
+          -DPARMETIS_LIBRARY=${PETSC_DIR}/lib/libparmetis.so \
+          -DCMAKE_INSTALL_PREFIX=${FENICS_PREFIX} \
+          ../.
+
+Once configured, DOLFIN can be built in the build directory:
+
+    make
+
+And then installed to the selected installation prefix:
+
+    make install
+
+To install the python bindings:
+
+    cd ../python
+    python setup.py install --prefix=$FENICS_PREFIX
+    cd ../
+
+Thereby completing the installation of FEniCS.  Setting the following environment variables will allow your installation to be found
+and used by TerraFERMA:
+
+    export LD_LIBRARY_PATH=$FENICS_PREFIX/lib:$LD_LIBRARY_PATH
+    export PKG_CONFIG_PATH=$FENICS_PREFIX/lib/pkgconfig:$PKG_CONFIG_PATH
+
+#### SPuD
+
+Detailed installation instructions for SPuD are available on its
+[homepage](https://www.imperial.ac.uk/engineering/departments/earth-science/research/research-groups/amcg/software/spud/).  On
+Ubuntu, it can be most easily installed via the
+available packages.
+
+First, tell apt about the repositories and update the package lists:
+
+    sudo apt-add-repository ppa:fluidity-core/ppa
+    sudo apt-get update
+
+Then, install the spud components:
+
+    sudo apt-get install libspud-dev diamond python-spud spudtools
+
+Alternatively, SPuD can be installed from source.
+
+First, make sure your system has [bzr](http://bazaar.canonical.com/en/) installed:
+
+    sudo apt-get install bzr
+
+Then, checkout the source into a suitable location:
+
+    bzr co lp:spud
+
+The spud source is now ready for configuration, building and installation:
+
+    cd spud
+    export SPUD_PREFIX=<spud installation path>   # edit here to enter an installation prefix
+    ./configure --prefix=$SPUD_PREFIX
+    make
+    make install
+
+If installing from source you will need to set:
+
+    export SPUD_DIR=$SPUD_PREFIX
+
+in order for TerraFERMA to find the installation in the next step.  Additionally, when running TerraFERMA you will need to have set:
+
+    export PATH=$SPUD_PREFIX/bin:$PATH
+    export LD_LIBRARY_PATH=$SPUD_PREFIX/lib:$LD_LIBRARY_PATH
+    export PYTHONPATH=$SPUD_PREFIX/lib/python2.7/site-packages:$PYTHONPATH
+
 ### TerraFERMA Installation
 
 Once all the dependencies are installed, we can finally begin building the library component of TerraFERMA.  First clone it into a
