@@ -3,7 +3,6 @@
 [TerraFERMA Home](http://terraferma.github.io) | [Wiki Home](Home)
 
 - [tfplot](#tfplot)
-- [tfplot_meshfunctions](#tfplot_meshfunctions)
 - [tfbuild](#tfbuild)
 - [tfsimulationharness](#tfsimulationharness)
   - [Runs](#runs)
@@ -47,17 +46,6 @@ respectively
 For more complicated plotting requirements see the [buckettools python module](#buckettools-python-module) below.
 
 **Acknowledgement:** `tfplot` was modified from [Fluidity's](http://fluidityproject.github.io) `statplot` tool.
-
-# tfplot_meshfunctions
-
-`tfplot_meshfunction` is a simple script to quickly plot [DOLFIN](Documentation#DOLFIN) meshfunctions.  It is intended to be used
-with cellfunctions and facetfunctions output from functionals in TerraFERMA (`/system/functional/output_cell_function` and
-`/system/functional/output_facet_function`).  It can be called with:
-
-    tfplot_meshfunction -m <mesh file name> <meshfunction file name>
-
-where the mesh and meshfunction files are output from TerraFERMA (a mesh file is output if either a cell or facet function is requested
-even if an internal mesh is being used).  Note that cell and facet function output is only available in serial.
 
 # tfbuild
 

@@ -64,7 +64,7 @@ subset of the `.shml` files to test.  An individual test can be run using:
 
 # Tests
 
-The [`tests`](https://github.com/TerraFERMA/TerraFERMA/tree/master/tests) directory of the TerraFERMA repository contains the main
+The [`tests`](https://github.com/TerraFERMA/TerraFERMA/tree/main/tests) directory of the TerraFERMA repository contains the main
 testing suite.  Each subdirectory contains at least one `.tfml` TerraFERMA input file and one `.shml` [simulation
 harness](Tools#tfsimulationharness) input file (plus any additional required input files, e.g. meshes).  The former describes the problem and is used to
 build and run TerraFERMA, the latter describes the test and is used to run the simulation harness.
@@ -73,51 +73,44 @@ To minimize the runtime of the tests, they tend to be quite simple numerical ver
 
 * very simple tests that just project from different coefficient types to fields (e.g. `projection_*`)
 * convergence tests using the method of manufactured solutions for different equations
-  * Poisson's equation with different boundary conditions, null-spaces and discretizations (e.g. `mms_poisson*`)
-  * Stoke's equations with different discretizations (e.g. `mms_stokes*`)
-  * steady state advection-diffusion equation (e.g. `mms_advdiff_excludemass`)
-  * nonlinear Poisson's equation with different nonlinear solvers (e.g. `mms_nonlinear_coupled_poisson`)
+* Poisson's equation with different boundary conditions, null-spaces and discretizations (e.g. `mms_poisson*`)
+* Stoke's equations with different discretizations (e.g. `mms_stokes*`)
+* steady state advection-diffusion equation (e.g. `mms_advdiff_excludemass`)
+* nonlinear Poisson's equation with different nonlinear solvers (e.g. `mms_nonlinear_coupled_poisson`)
 * additional tests of specific pieces of functionality
-  * adaptive timestepping (e.g. `*adaptive_dt_1d`)
-  * semi-Lagrangian advection (e.g. `semilagrangian`)
-  * expression assignment by region (e.g. `region_ids`)
-  * "variational inequality" bounded nonlinear solvers (e.g. `dg_advection_1d_vi`)
+* adaptive timestepping (e.g. `*adaptive_dt_1d`)
+* semi-Lagrangian advection (e.g. `semilagrangian`)
+* expression assignment by region (e.g. `region_ids`)
+* "variational inequality" bounded nonlinear solvers (e.g. `dg_advection_1d_vi`)
 
 In addition to these tests of TerraFERMA itself the `diamond_validation` test checks that all the test and tutorial (see
 [below](#tutorials) input files are valid against the current [schemas](Documentation#schema).
 
-Tests are run regularly by every [TerraFERMA](http://sreabhan.ldeo.columbia.edu:8010/waterfall?category=tferma) and
-[Dorsal](http://sreabhan.ldeo.columbia.edu:8010/waterfall?category=dorsal) [buildbot](http://sreabhan.ldeo.columbia.edu:8010) builder and on
-Ubuntu after every commit to the [`master`](http://sreabhan.ldeo.columbia.edu:8010/waterfall?show=TerraFERMA-tferma_tferma_master)
-and [`dolfin-master`](http://sreabhan.ldeo.columbia.edu:8010/waterfall?show=TerraFERMA-tferma_tferma_dolfinmaster) branches.  
+Tests are run following every commit and pull request to TerraFERMA using Github [actions](https://github.com/TerraFERMA/TerraFERMA/actions).
 
-Users are encouraged to run the short tests after [installation](Installation) to verify a successful build.  This can be done directly in
+Users are encouraged to run the quick tests after [installation](Installation) to verify a successful build.  This can be done directly in
 the `tests` directory using the [simulation harness](Tools#tfsimulationharness):
 
-    tfsimulationharness -l short --test -r -- '*.shml'
+    tfsimulationharness -l quick --test -r -- '*.shml'
 
 or in the [build directory](Installation#manual-installation) using:
 
-    make run_shorttests
-
-or in a [Dorsal directory](Installation#dorsal) using:
-
-    run_tftests
+    make run_quicktests
 
 As this can still take some time the first two can be sped up by running tests over multiple processes:
 
-    tfsimulationharness -l short -n <number of processes> --test -r -- '*.shml'
+    tfsimulationharness -l quick -n <number of processes> --test -r -- '*.shml'
 
 or, in the build directory:
 
-    THREADS=<number of processes> make run_shorttests
+    THREADS=<number of processes> make run_quicktests
 
 Note that these may use more than the specified number of processes due to tests individual tests running in parallel.
 
 # Benchmarks
 
 We have performed an extensive range of geodynamic benchmarks using TerraFERMA.  The input files for these are maintained in their
-own [repository](https://github.com/TerraFERMA/benchmarks) and (unlike the [test](#tests) suite above) only work with the `master` branch
+own [repository](https://github.com/TerraFERMA/benchmarks) and (unlike the [test](#tests) suite above) only work with the `main` branch
 of TerraFERMA.  To get the repository, simply clone it to a suitable location:
 
     git clone https://github.com/TerraFERMA/benchmarks.git
@@ -142,21 +135,12 @@ it, are also available.  See:
 
     tfsimulationharness -l short --just-list -r -- '*.shml'
 
-Some of these are run regularly on [buildbot](http://sreabhan.ldeo.columiba.edu:8010).  For example:
-
-|                          |       buildbot                           |
-|--------------------------|:----------------------------------------:|
-| Blankenbach et al., 1989 | [![(unknown status)](http://sreabhan.ldeo.columbia.edu:8010/png?builder=Benchmarks-tferma_benchmarks_master-blankenbach "last build status")](http://sreabhan.ldeo.columbia.edu:8010/waterfall?show=Benchmarks-tferma_benchmarks_master-blankenbach) |
-| Simpson and Spiegelman, 2011 | [![(unknown status)](http://sreabhan.ldeo.columbia.edu:8010/png?builder=Benchmarks-tferma_benchmarks_master-simpson "last build status")](http://sreabhan.ldeo.columbia.edu:8010/waterfall?show=Benchmarks-tferma_benchmarks_master-simpson) |
-
-Additionally, all benchmark input files are build tested by the [buildbot](http://sreabhan.ldeo.columbia.edu:8010/waterfall?category=benchmarks) on all platforms.
-
 # Tutorials
 
-The [`tutorials`](https://github.com/TerraFERMA/TerraFERMA/tree/master/tutorials) directory of the TerraFERMA directory contains
+The [`tutorials`](https://github.com/TerraFERMA/TerraFERMA/tree/main/tutorials) directory of the TerraFERMA directory contains
 example input files referenced by the [cookbook](Documentation#cookbook) and the source files for the cookbook itself (in the
 `manual` directory).
 
-While the tutorials are not verification tests themselves they are build tested on Ubuntu by the buildbot after every commit.  In
+While the tutorials are not verification tests themselves some suitable examples are build tested on Ubuntu after every commit.  In
 addition some are run and regression tested.  This ensures that they stay up to date.
 

@@ -10,13 +10,6 @@
 
 TerraFERMA is currently available primarily as a developer's release and to allow other researchers to run our models.  We have
 limited resources to support new users but are always interested in hearing about potential new applications so please get in touch
-at [terraferma@lists.columbia.edu](mailto:terraferma@lists.columbia.edu) if you have any questions.
+through our [issues](https://github.com/TerraFERMA/TerraFERMA/issues) if you have any questions.
 
-# Subscribe
-
-You can subscribe to our mailing list [here](https://lists.columbia.edu/mailman/listinfo/terraferma).
-
-# Archive
-
-The archive for our mailing list can be found [here](https://lists.columbia.edu/pipermail/terraferma/).
 
