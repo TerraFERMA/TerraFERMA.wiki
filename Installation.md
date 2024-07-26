@@ -4,7 +4,7 @@
 
 - [Docker](#docker)
 - [Manual Installation](#manual-installation)
-  - [Ubuntu 20.04](#ubuntu-2004)
+  - [Ubuntu](#ubuntu)
     - [Dependency Installation](#dependency-installation)
       - [PETSc](#petsc)
       - [FEniCS](#fenics)
@@ -112,9 +112,9 @@ Once running the `ghcr.io/terraferma/dev:focal` Docker image provides the user w
 
 # Manual Installation
 
-## Ubuntu 20.04
+## Ubuntu 
 
-These instructions describe the installation of TerraFERMA on a clean [Ubuntu](http://www.ubuntu.com) 20.04LTS system however they
+These instructions describe the installation of TerraFERMA as tested on a clean [Ubuntu](http://www.ubuntu.com) 20.04LTS and 22.04LTS system however they
 are known to work with minor modifications on other versions as well.  
 This guide is therefore intended to be customizable by more experienced users.  We encourage others to try using the supplied Docker
 images instead.
@@ -191,7 +191,6 @@ these is trival (assuming sudo permissions are available):
                      tcl \
                      ack \
                      vim \
-                     vtk7 \
                      evince \
                      latexmk \
                      texlive-latex-recommended \
@@ -219,9 +218,14 @@ these is trival (assuming sudo permissions are available):
                      python3-meshio \
                      python3-pybind11 \
                      python3-pkgconfig \
+                     vtk7 \
                      python3-vtk7
 
-This leaves only the major dependencies of [PETSc](#petsc), [FEniCS](#fenics) and [SPuD](#spud).
+
+This leaves only the major dependencies of [PETSc](#petsc), [FEniCS](#fenics) and [SPuD](#spud), which we will install below to a
+common `INSTALL_PREFIX` path:
+
+    export INSTALL_PREFIX=<installation path>   # edit here to enter an installation prefix
 
 #### PETSc
 
@@ -240,7 +244,6 @@ Once downloaded, change into the petsc directory:
 
 and configure with instructions to download and install the majority of our second tier of dependencies above:
 
-    export INSTALL_PREFIX=<installation path>   # edit here to enter an installation prefix
     python3 ./configure --COPTFLAGS="-O3" \
                         --CXXOPTFLAGS="-O3" \
                         --FOPTFLAGS="-O3" \
@@ -308,24 +311,29 @@ suitable location:
     git clone https://bitbucket.org/tferma/ffc.git
     git clone https://bitbucket.org/tferma/dolfin.git
 
+In addition we need to set some environment variables so that we can find PETSc and the other FEniCS components:
+
+    export PETSC_DIR=$INSTALL_PREFIX
+    export PATH=$INSTALL_PREFIX/bin:$INSTALL_PREFIX/local/bin:$PATH
+    PYVER=`python3 -c "import platform; print('.'.join(platform.python_version_tuple()[:2]))"`
+    export PYTHONPATH=$PYTHONPATH:$INSTALL_PREFIX/lib/python$PYVER/site-packages:$INSTALL_PREFIX/local/lib/python$PYVER/dist-packages
+
 The first four components (UFL, FIAT, Dijitso and FFC) require only a simple python based configuration process:
 
-    export INSTALL_PREFIX=<installation path>   # edit here to enter an installation prefix if not set during PETSc installation
-
     cd ufl
-    pip3 install --prefix=$INSTALL_PREFIX .
+    pip3 install --no-dependencies --prefix=$INSTALL_PREFIX .
     cd ../
 
     cd fiat
-    pip3 install --prefix=$INSTALL_PREFIX .
+    pip3 install --no-dependencies --prefix=$INSTALL_PREFIX .
     cd ../
 
     cd dijitso
-    pip3 install --prefix=$INSTALL_PREFIX .
+    pip3 install --no-dependencies --prefix=$INSTALL_PREFIX .
     cd ../
 
     cd ffc
-    pip3 install --prefix=$INSTALL_PREFIX .
+    pip3 install --no-dependencies --prefix=$INSTALL_PREFIX .
     cd ../
 
 where the installation path should be modified above if necessary.
@@ -335,12 +343,6 @@ DOLFIN uses CMake for configuration, which allows out-of-tree builds:
     cd dolfin
     mkdir build
     cd build
-
-In addition we need to set some environment variables so that we can find PETSc and the other FEniCS components:
-
-    export PETSC_DIR=$INSTALL_PREFIX
-    export PATH=$INSTALL_PREFIX/bin:$PATH
-    export PYTHONPATH=$PYTHONPATH:$INSTALL_PREFIX/lib/python3.8/site-packages
 
 Rather than setting environment variables manually like above, we generally use environment modules to more easily manage these
 variables (see [below](#environment)) but for simplicity stick to the manual method in this explanation.  Once the
@@ -374,7 +376,7 @@ and used by TerraFERMA:
 Before moving on from FEniCS though, the python components of DOLFIN also need to be installed:
 
     cd ../python
-    pip3 install --prefix=$INSTALL_PREFIX .
+    pip3 install --no-dependencies --prefix=$INSTALL_PREFIX .
 
 Thereby completing the installation of FEniCS and allowing you to return to the source directory:
 
@@ -391,7 +393,6 @@ be easily installed from source.  First, checkout the source into a suitable loc
 The spud source is now ready for configuration, building and installation:
 
     cd spud
-    export INSTALL_PREFIX=<installation path>   # edit here to enter an installation prefix if not set during previous steps
     ./configure --prefix=$INSTALL_PREFIX
     make
     make install
@@ -415,7 +416,6 @@ Like [FEniCS](#fenics), TerraFERMA uses CMake so allows out-of-tree builds:
     cd TerraFERMA
     mkdir build
     cd build
-    export INSTALL_PREFIX=<installation path>   # edit here to enter an installation prefix if not set during previous steps
     cmake -DCMAKE_INSTALL_PREFIX=${INSTALL_PREFIX} \
           ../.
 
@@ -484,14 +484,17 @@ proc ModulesHelp { } {
 module-whatis "Sets environment for TerraFERMA"
 
 set install_prefix <installation path> # edit here to enter the installation prefix that was used
+set python_version <python version>    # edit here to enter the python version, e.g. 3.8, 3.10 or 3.12
 
 # Standard paths
 setenv        PETSC_DIR                $install_prefix
 setenv        SPUD_DIR                 $install_prefix
 setenv        TF_CMAKE_PATH            $install_prefix/share/terraferma/cpp
 prepend-path  CMAKE_MODULE_PATH        $install_prefix/share/buckettools/cmake/modules
+prepend-path  PATH                     $install_prefix/local/bin
 prepend-path  PATH                     $install_prefix/bin
-prepend-path  PYTHONPATH               $install_prefix/lib/python3.9/site-packages
+prepend-path  PYTHONPATH               $install_prefix/local/lib/python$python_version/site-packages
+prepend-path  PYTHONPATH               $install_prefix/lib/python$python_version/site-packages
 prepend-path  PKG_CONFIG_PATH          $install_prefix/lib/pkgconfig
 prepend-path  DIAMOND_CONFIG_PATH      $install_prefix/share/buckettools/diamond
 prepend-path  LD_LIBRARY_PATH          $install_prefix/lib
